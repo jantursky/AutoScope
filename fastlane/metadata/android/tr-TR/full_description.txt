@@ -1,0 +1,7 @@
+AutoScope, Android Auto üzerinden araç ekranında çalışır ve ana bilgisayarın, ekranın, dokunma katmanının ve araç donanımının bildirdiklerini gösterir. Telefon uygulaması aynı canlı raporu bir karar kartı, yukarıdan görünen araç, bağlantı geçmişi ve Wi-Fi kalitesiyle gösterir ve JSON ile metin olarak kaydeder.
+
+Kişisel kullanım için bir geliştirici aracıdır. Her şey cihazda kalır: ağ izni yok ve analitik yok.
+
+Araç tarafı: Genel Bakış, Ekran, Donanım ve Daha Fazla (dokunma testi, görsel gösterge paneli, sensörler, ağ, izinler, günlük). Android Auto'da geliştirici modu ve etkin "Bilinmeyen kaynaklar" gerekir.
+
+Telefon arayüzü 30'dan fazla dilde kullanılabilir. Raporlar ve araç ekranları İngilizce kalır.

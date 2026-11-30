@@ -1,5 +1,6 @@
 package com.jantursky.autoscope.phone
 
+import com.jantursky.autoscope.R
 import com.jantursky.autoscope.core.Group
 import com.jantursky.autoscope.core.Status
 import org.junit.Assert.assertEquals
@@ -12,7 +13,7 @@ class DemoDataTest {
     @Test
     fun verdictIsReady() {
         val verdict = carVerdict(snapshot, DemoData.telemetry)
-        assertEquals("Ready", verdict.word)
+        assertEquals("Ready", verdict.word.en)
         assertEquals(Tone.GOOD, verdict.tone)
         assertEquals(22, verdict.hardwareTotal)
         assertEquals(22, verdict.hardwareOk)
@@ -21,7 +22,7 @@ class DemoDataTest {
 
     @Test
     fun pillSaysProjection() {
-        assertEquals(ConnectionPill("Projection", PillKind.CONNECTED), connectionPill(snapshot))
+        assertEquals(ConnectionPill(text(R.string.pill_projection), PillKind.CONNECTED, LinkKind.PROJECTION), connectionPill(snapshot))
     }
 
     @Test
@@ -37,7 +38,7 @@ class DemoDataTest {
     fun wifiIsGood() {
         val wifi = wifiQuality(snapshot)
         assertEquals(Tone.GOOD, wifi.tone)
-        assertEquals("5 GHz · 866 Mbps", wifi.text)
+        assertEquals("5 GHz · 866 Mbps", wifi.text.en)
     }
 
     @Test
@@ -54,6 +55,6 @@ class DemoDataTest {
     fun timelineHasHistory() {
         val timeline = DemoData.timeline()
         assertEquals(4, timeline.rows.size)
-        assertEquals("now", timeline.rows.first().duration)
+        assertEquals("now", timeline.rows.first().duration.en)
     }
 }

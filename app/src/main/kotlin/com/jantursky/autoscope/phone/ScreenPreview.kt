@@ -1,5 +1,6 @@
 package com.jantursky.autoscope.phone
 
+import com.jantursky.autoscope.R
 import com.jantursky.autoscope.core.Field
 import com.jantursky.autoscope.core.Group
 import com.jantursky.autoscope.core.Snapshot
@@ -25,7 +26,7 @@ sealed interface ScreenPreview {
     }
 
     /** Nothing to draw; [text] says why. */
-    data class Empty(val text: String) : ScreenPreview
+    data class Empty(val text: UiText) : ScreenPreview
 }
 
 private val PIXELS = Regex("""^(\d+) px$""")
@@ -52,7 +53,7 @@ fun screenPreview(snapshot: Snapshot): ScreenPreview {
 private fun Field.okValue(): String? = value.takeIf { status == Status.OK }
 
 private fun emptyText(width: Field?) =
-    if (width == null || width.reason == NO_CAR_SESSION) NO_CAR_SESSION else "No preview available"
+    text(if (width == null || width.reason == NO_CAR_SESSION) R.string.car_no_session else R.string.preview_unavailable)
 
 private fun fractions(text: String, width: Int, height: Int): Fractions? {
     val (l, t, r, b) = AREA.find(text)?.groupValues?.drop(1)?.map { it.toIntOrNull() ?: return null } ?: return null
@@ -65,16 +66,18 @@ private fun fractions(text: String, width: Int, height: Int): Fractions? {
 }
 
 /** One sentence for screen readers that sums up what the drawing shows. */
-fun describePreview(preview: ScreenPreview): String = when (preview) {
+fun describePreview(preview: ScreenPreview): UiText = when (preview) {
     is ScreenPreview.Empty -> preview.text
-    is ScreenPreview.Ready -> buildList {
-        add(preview.pxText)
-        preview.dpText?.let(::add)
-        preview.dpiText?.let(::add)
-        preview.visible?.let { add("visible area ${it.widthPercent()} by ${it.heightPercent()} of the display") }
-        preview.stable?.let { add("stable area ${it.widthPercent()} by ${it.heightPercent()} of the display") }
-    }.joinToString(", ")
+    is ScreenPreview.Ready -> UiText.Joined(
+        listOfNotNull(
+            preview.pxText.raw(),
+            preview.dpText?.raw(),
+            preview.dpiText?.raw(),
+            preview.visible?.let { text(R.string.preview_visible_area, it.widthPercent(), it.heightPercent()) },
+            preview.stable?.let { text(R.string.preview_stable_area, it.widthPercent(), it.heightPercent()) },
+        ),
+    )
 }
 
-private fun Fractions.widthPercent() = "${Math.round((right - left) * 100)}% wide"
-private fun Fractions.heightPercent() = "${Math.round((bottom - top) * 100)}% high"
+private fun Fractions.widthPercent() = Math.round((right - left) * 100)
+private fun Fractions.heightPercent() = Math.round((bottom - top) * 100)

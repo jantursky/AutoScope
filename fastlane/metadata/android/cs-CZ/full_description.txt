@@ -1,0 +1,7 @@
+AutoScope běží na displeji auta přes Android Auto a ukazuje, co hlásí hostitel, displej, dotyková vrstva a hardware auta. Aplikace v telefonu ukazuje stejný živý report s kartou verdiktu, pohledem na auto shora, časovou osou připojení a kvalitou Wi-Fi a ukládá ho jako JSON a text.
+
+Je to vývojářský nástroj pro osobní použití. Všechno zůstává v zařízení: aplikace nemá oprávnění k síti ani analytiku.
+
+Strana auta: Přehled, Displej, Hardware a Více (test dotyku, vizuální panel, senzory, síť, oprávnění, záznam). Vyžaduje vývojářský režim v Android Auto a zapnuté „Neznámé zdroje“.
+
+Rozhraní telefonu je k dispozici ve více než 30 jazycích. Reporty a obrazovky v autě zůstávají anglicky.

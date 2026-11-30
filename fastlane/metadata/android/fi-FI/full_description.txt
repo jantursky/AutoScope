@@ -1,0 +1,7 @@
+AutoScope toimii auton näytöllä Android Auton kautta ja näyttää, mitä isäntä, näyttö, kosketuskerros ja auton laitteisto ilmoittavat. Puhelinsovellus näyttää saman reaaliaikaisen raportin tuloskortin, ylhäältä päin kuvatun auton, yhteyden aikajanan ja Wi-Fi-laadun kanssa ja tallentaa sen JSON- ja tekstitiedostoina.
+
+Se on kehittäjän työkalu henkilökohtaiseen käyttöön. Kaikki pysyy laitteella: sovelluksella ei ole verkkokäyttöoikeutta eikä analytiikkaa.
+
+Auton puoli: Yleiskatsaus, Näyttö, Laitteisto ja Lisää (kosketustesti, visuaalinen kojelauta, anturit, verkko, käyttöoikeudet, loki). Vaatii kehittäjätilan Android Autossa ja että "Tuntemattomat lähteet" on otettu käyttöön.
+
+Puhelimen käyttöliittymä on saatavilla yli 30 kielellä. Raportit ja auton näytöt pysyvät englanniksi.

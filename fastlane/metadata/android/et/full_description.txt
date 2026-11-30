@@ -1,0 +1,7 @@
+AutoScope töötab auto ekraanil Android Auto kaudu ja näitab, mida teatavad host, ekraan, puutekiht ja auto riistvara. Telefonirakendus näitab sama aruannet reaalajas koos hinnangukaardi, ülaltvaates auto, ühenduse ajajoone ja Wi-Fi kvaliteediga ning salvestab selle JSON-i ja tekstina.
+
+See on arendajatööriist isiklikuks kasutamiseks. Kõik jääb seadmesse: võrgule juurdepääsu luba ja analüütikat pole.
+
+Auto pool: Ülevaade, Ekraan, Riistvara ja Rohkem (puutetest, visuaalne armatuurlaud, andurid, võrk, load, logi). Vajab Android Autos arendajarežiimi ja sisselülitatud valikut „Tundmatud allikad“.
+
+Telefoni kasutajaliides on saadaval rohkem kui 30 keeles. Aruanded ja auto ekraanid jäävad inglise keelde.

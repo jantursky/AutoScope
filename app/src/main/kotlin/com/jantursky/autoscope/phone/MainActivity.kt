@@ -302,7 +302,7 @@ class MainActivity : Activity() {
 
     private fun confirmDeleteReport(report: SavedReport) {
         val label = savedReportLabel(report.id, Instant.now(), ZoneId.systemDefault(), Locale.getDefault(), report.note)
-        val name = listOf(label.note ?: label.title, label.whenText.substringBefore("  ·")).filter { it.isNotEmpty() }.joinToString(", ")
+        val name = label.name.resolve(this)
         confirmDelete(getString(R.string.delete_report_title), getString(R.string.delete_report_message, name)) {
             deleteReport(report)
             showSavedReports()

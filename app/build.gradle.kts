@@ -11,8 +11,8 @@ android {
         applicationId = "com.jantursky.autoscope"
         minSdk = 28
         targetSdk = 37
-        versionCode = 8
-        versionName = "1.4.0"
+        versionCode = 9
+        versionName = "1.5.0"
     }
 
     // Release signing comes from the environment, so a plain checkout (and F-Droid, which signs
@@ -39,6 +39,8 @@ android {
     lint {
         // Voice search is a Play requirement for media apps. This one never plays anything and is not on Play.
         disable += setOf("MissingIntentFilterForMediaSearch", "MissingOnPlayFromSearch")
+        // Every supported language must have every string, and no extras.
+        error += setOf("MissingTranslation", "ExtraTranslation")
     }
 
     compileOptions {

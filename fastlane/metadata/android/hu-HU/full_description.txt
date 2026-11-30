@@ -1,0 +1,7 @@
+Az AutoScope az autó kijelzőjén fut az Android Autón keresztül, és megmutatja, mit jelent a host, a kijelző, az érintési réteg és az autó hardvere. A telefonos alkalmazás ugyanezt az élő jelentést mutatja, ítélet kártyával, felülnézeti autóval, kapcsolati idővonallal és Wi-Fi-minőséggel, és JSON- és szövegfájlként menti.
+
+Fejlesztői eszköz személyes használatra. Minden az eszközön marad: nincs hálózati engedély és nincs analitika.
+
+Az autó oldalán: Overview, Screen, Hardware és More (érintésteszt, vizuális műszerfal, szenzorok, hálózat, engedélyek, napló). Az Android Autóban be kell kapcsolni a fejlesztői módot és az „Ismeretlen források” beállítást.
+
+A telefonos felület több mint 30 nyelven érhető el. A jelentések és az autó képernyői angolul maradnak.

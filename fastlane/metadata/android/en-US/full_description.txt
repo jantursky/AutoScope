@@ -3,3 +3,5 @@ AutoScope runs on the car screen through Android Auto and shows what the host, t
 It is a developer tool for personal use. Everything stays on the device: there is no network permission and no analytics.
 
 Car side: Overview, Screen, Hardware and More (touch tester, visual dashboard, sensors, network, permissions, log). Needs developer mode in Android Auto and "Unknown sources" enabled.
+
+The phone UI is available in more than 30 languages. Reports and the car screens stay in English.

@@ -1,5 +1,6 @@
 package com.jantursky.autoscope.phone
 
+import java.util.Locale
 import com.jantursky.autoscope.core.Field
 import com.jantursky.autoscope.core.FieldSource
 import com.jantursky.autoscope.core.Group
@@ -27,7 +28,7 @@ class BatterySource(private val adapter: BatteryAdapter) : FieldSource {
         return listOf(
             Field.ok(LABELS[0], "${batteryStatusName(reading.status)}, ${percent?.let { "$it%" } ?: "level unknown"}", SOURCE),
             reading.tenthsOfCelsius
-                ?.let { Field.ok(LABELS[1], formatTemperature(it), SOURCE) }
+                ?.let { Field.ok(LABELS[1], formatTemperature(it, Locale.ROOT), SOURCE) }
                 ?: Field.unavailable(LABELS[1], SOURCE, "Not reported by the device"),
         )
     }
@@ -181,7 +182,7 @@ class MemorySource(private val adapter: MemoryAdapter) : FieldSource {
             null
         } ?: return LABELS.map { Field.unavailable(it, SOURCE, "ActivityManager service missing") }
         return listOf(
-            Field.ok(LABELS[0], "${formatBytes(reading.availBytes)} of ${formatBytes(reading.totalBytes)}", SOURCE),
+            Field.ok(LABELS[0], "${formatBytes(reading.availBytes, Locale.ROOT)} of ${formatBytes(reading.totalBytes, Locale.ROOT)}", SOURCE),
             Field.ok(LABELS[1], if (reading.lowMemory) "Yes" else "No", SOURCE),
         )
     }

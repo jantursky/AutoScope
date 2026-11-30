@@ -1,5 +1,6 @@
 package com.jantursky.autoscope.phone
 
+import com.jantursky.autoscope.R
 import com.jantursky.autoscope.core.Field
 import com.jantursky.autoscope.core.Group
 import com.jantursky.autoscope.core.Snapshot
@@ -26,11 +27,15 @@ fun statusStyle(status: Status, reason: String?): StatusStyle = when (status) {
 /** One row of a group card. Rows of the same group are identified by [key] (the label), made unique by position. */
 data class RowModel(
     val key: String,
-    val label: String,
-    val value: String,
-    val reason: String?,
+    val label: UiText,
+    val value: UiText,
+    val reason: UiText?,
     val style: StatusStyle,
 )
+
+/** A row whose texts are final, such as one made from a report field. */
+fun RowModel(key: String, label: String, value: String, reason: String?, style: StatusStyle) =
+    RowModel(key, label.raw(), value.raw(), reason?.raw(), style)
 
 /** One group page. [issues] counts fields that are not OK and not just waiting for a car session. */
 data class GroupModel(
@@ -68,12 +73,19 @@ private fun Field.toRow(index: Int) = RowModel(
 
 /**
  * One sentence for screen readers: label, value and, for a row with a problem, the status word and reason.
- * [statusWord] is the localized word for the row's [StatusStyle]; null for rows that need none.
+ * The status word follows the row's [StatusStyle]; rows without a problem carry none.
  */
-fun describeRow(row: RowModel, statusWord: String?): String {
+fun describeRow(row: RowModel): UiText {
     val calm = row.style == StatusStyle.CALM
     val value = if (calm) row.reason ?: row.value else row.value
-    val status = statusWord?.takeIf { row.style != StatusStyle.NONE && !calm }
+    val status = statusWord(row.style)
     val reason = row.reason?.takeIf { !calm }
-    return listOfNotNull(row.label, value, status, reason).joinToString(", ")
+    return UiText.Joined(listOfNotNull(row.label, value, status, reason))
+}
+
+private fun statusWord(style: StatusStyle): UiText? = when (style) {
+    StatusStyle.WARNING -> text(R.string.status_word_warning)
+    StatusStyle.MUTED -> text(R.string.status_word_muted)
+    StatusStyle.INFO -> text(R.string.status_word_info)
+    StatusStyle.NONE, StatusStyle.CALM -> null
 }

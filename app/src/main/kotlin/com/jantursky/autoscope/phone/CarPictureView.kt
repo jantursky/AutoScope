@@ -88,10 +88,10 @@ internal class CarPictureView(context: Context, initial: CarPicture) : View(cont
 
     private fun drawTitle(canvas: Canvas, x: Float) {
         text.apply { typeface = Typeface.DEFAULT_BOLD; textSize = sp(15f); color = c(R.color.text_primary) }
-        canvas.drawText(picture.title, x, dp(32f), text)
+        canvas.drawText(picture.title.resolve(context), x, dp(32f), text)
         picture.subtitle?.let {
             text.apply { typeface = Typeface.DEFAULT; textSize = sp(12f); color = c(R.color.text_tertiary) }
-            canvas.drawText(it, x, dp(52f), text)
+            canvas.drawText(it.resolve(context), x, dp(52f), text)
         }
     }
 
@@ -191,7 +191,7 @@ internal class CarPictureView(context: Context, initial: CarPicture) : View(cont
         val bottom = dp(TRACK_BOTTOM)
         val half = dp(7f)
         text.apply { typeface = Typeface.DEFAULT; textSize = sp(11f); color = c(R.color.text_tertiary) }
-        canvas.drawText(energy?.kind?.label ?: "Energy", x, top - dp(36f), text)
+        canvas.drawText(energy?.kind?.let { context.getString(it.label) } ?: context.getString(R.string.row_energy), x, top - dp(36f), text)
         text.apply {
             typeface = Typeface.DEFAULT_BOLD; textSize = sp(16f)
             color = c(if (energy == null) R.color.text_tertiary else R.color.text_primary)
@@ -211,9 +211,9 @@ internal class CarPictureView(context: Context, initial: CarPicture) : View(cont
         }
         text.apply { typeface = Typeface.DEFAULT; textSize = sp(13f); color = c(if (energy == null) R.color.text_tertiary else R.color.text_secondary) }
         val below = when {
-            energy == null -> "no data"
-            picture.rangeKm == null -> "no range"
-            else -> "${picture.rangeKm} km"
+            energy == null -> context.getString(R.string.energy_no_data)
+            picture.rangeKm == null -> context.getString(R.string.energy_no_range)
+            else -> context.getString(R.string.value_km, picture.rangeKm)
         }
         canvas.drawText(below, x, bottom + dp(22f), text)
     }
@@ -226,15 +226,15 @@ internal class CarPictureView(context: Context, initial: CarPicture) : View(cont
         }
         canvas.drawText(speed?.toString() ?: "--", x, dp(SPEED_Y), text)
         text.apply { typeface = Typeface.DEFAULT; textSize = sp(12f); fontFeatureSettings = null; color = c(R.color.text_tertiary) }
-        canvas.drawText("km/h", x, dp(SPEED_Y + 20f), text)
+        canvas.drawText(context.getString(R.string.unit_kmh), x, dp(SPEED_Y + 20f), text)
     }
 
     private fun updateDescription() {
         val parts = listOfNotNull(
-            picture.title,
-            picture.speedKmh?.let { "$it km/h" },
-            picture.energy?.let { "${it.kind.label} ${it.percent}%" },
-            picture.rangeKm?.let { "range $it km" },
+            picture.title.resolve(context),
+            picture.speedKmh?.let { context.getString(R.string.value_kmh, it) },
+            picture.energy?.let { context.getString(R.string.value_energy, context.getString(it.kind.label), it.percent) },
+            picture.rangeKm?.let { context.getString(R.string.description_range, it) },
         )
         contentDescription = parts.joinToString(", ")
     }

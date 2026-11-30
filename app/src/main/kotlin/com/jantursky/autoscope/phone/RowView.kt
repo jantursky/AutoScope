@@ -50,9 +50,9 @@ internal class RowView(context: Context) : LinearLayout(context) {
     fun bind(row: RowModel) {
         val calm = row.style == StatusStyle.CALM
         // A calm row has no reading yet: the reason takes the value's place instead of a dash plus a note.
-        val shownValue = if (calm) row.reason ?: row.value else row.value
-        val shownReason = row.reason.takeIf { !calm }
-        label.setTextIfChanged(row.label)
+        val shownValue = (if (calm) row.reason ?: row.value else row.value).resolve(context)
+        val shownReason = row.reason.takeIf { !calm }?.resolve(context)
+        label.setTextIfChanged(row.label.resolve(context))
         value.setTypeface(null, if (calm) Typeface.ITALIC else Typeface.NORMAL)
         value.setTextIfChanged(shownValue)
         value.setTextColor(context.color(if (row.style == StatusStyle.NONE) R.color.text_primary else R.color.text_tertiary))
@@ -62,14 +62,7 @@ internal class RowView(context: Context) : LinearLayout(context) {
         reason.visibility = if (shownReason == null) View.GONE else View.VISIBLE
         reason.setTextIfChanged(shownReason.orEmpty())
         reason.setTextColor(context.color(statusColor(row.style) ?: R.color.text_tertiary))
-        contentDescription = describeRow(row, statusWord(row.style))
-    }
-
-    private fun statusWord(style: StatusStyle): String? = when (style) {
-        StatusStyle.WARNING -> context.getString(R.string.status_word_warning)
-        StatusStyle.MUTED -> context.getString(R.string.status_word_muted)
-        StatusStyle.INFO -> context.getString(R.string.status_word_info)
-        StatusStyle.NONE, StatusStyle.CALM -> null
+        contentDescription = describeRow(row).resolve(context)
     }
 
     private fun statusColor(style: StatusStyle): Int? = when (style) {

@@ -101,8 +101,8 @@ internal class ReportsPageView(
 
     private fun showComparison(older: SavedReport, newer: SavedReport) {
         val now = Instant.now()
-        val olderName = labelOf(older, now).name
-        val newerName = labelOf(newer, now).name
+        val olderName = labelOf(older, now).name.resolve(context)
+        val newerName = labelOf(newer, now).name.resolve(context)
         val changes = diffReports(readText(older), readText(newer))
         list.visibility = GONE
         topBar.visibility = GONE
@@ -148,9 +148,9 @@ internal class ReportsPageView(
         if (selecting) addView(box, LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         val titles = LinearLayout(context).apply {
             orientation = VERTICAL
-            addView(context.label(14f, R.color.text_primary).apply { this.text = text.title })
+            addView(context.label(14f, R.color.text_primary).apply { this.text = text.title.resolve(context) })
             text.note?.let { addView(context.label(13f, R.color.accent).apply { this.text = it }) }
-            if (text.whenText.isNotEmpty()) addView(context.label(12f, R.color.text_secondary).apply { this.text = text.whenText })
+            text.whenText?.let { addView(context.label(12f, R.color.text_secondary).apply { this.text = it.resolve(context) }) }
         }
         addView(titles, LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { topMargin = context.dp(8); bottomMargin = context.dp(8) })
         if (!selecting) {
@@ -173,7 +173,7 @@ internal class ReportsPageView(
             showList()
         }
         setOnLongClickListener { onMenu(report); true }
-        contentDescription = listOfNotNull(text.title, text.note, text.whenText.ifEmpty { null }).joinToString(", ")
+        contentDescription = listOfNotNull(text.title.resolve(context), text.note, text.whenText?.resolve(context)).joinToString(", ")
         isScreenReaderFocusable = true
         if (selecting) {
             accessibilityDelegate = object : AccessibilityDelegate() {

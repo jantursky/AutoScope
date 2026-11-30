@@ -1,12 +1,13 @@
 package com.jantursky.autoscope.phone
 
+import com.jantursky.autoscope.R
 import com.jantursky.autoscope.core.Field
 import com.jantursky.autoscope.core.Group
 import com.jantursky.autoscope.core.Snapshot
 import com.jantursky.autoscope.core.Status
 
 /** Wi-Fi chip: [text] like "5 GHz · 433 Mbps", colored by [tone], with a one-line [hint]. */
-data class WifiQuality(val tone: Tone, val text: String, val hint: String)
+data class WifiQuality(val tone: Tone, val text: UiText, val hint: UiText)
 
 private const val BAND_LABEL = "Wi-Fi band"
 private const val SPEED_LABEL = "Wi-Fi link speed"
@@ -43,21 +44,23 @@ internal fun wifiQuality(band: Field?, speed: Field?): WifiQuality {
         else -> Tone.BAD
     }
     val bandText = value.substringBefore(" GHz") + " GHz"
-    val text = if (mbps == null) bandText else "$bandText · $mbps Mbps"
-    val hint = when {
-        !fast -> "Wireless Android Auto needs 5 GHz"
-        tone == Tone.GOOD -> "Fast enough for wireless Android Auto"
-        else -> "A slow link can make wireless Android Auto stutter"
-    }
-    return WifiQuality(tone, text, hint)
+    val chip = if (mbps == null) bandText.raw() else text(R.string.wifi_band_speed, bandText, mbps)
+    val hint = text(
+        when {
+            !fast -> R.string.wifi_hint_needs_5ghz
+            tone == Tone.GOOD -> R.string.wifi_hint_fast
+            else -> R.string.wifi_hint_slow
+        },
+    )
+    return WifiQuality(tone, chip, hint)
 }
 
 private fun unrated(band: Field?): WifiQuality {
-    val text = when {
-        band == null -> "Wi-Fi unknown"
-        band.status == Status.PERMISSION_MISSING -> "Wi-Fi permission missing"
-        band.status == Status.OK -> band.value ?: "Wi-Fi unknown"
-        else -> band.reason ?: "Wi-Fi unknown"
+    val shown = when {
+        band == null -> text(R.string.wifi_unknown)
+        band.status == Status.PERMISSION_MISSING -> text(R.string.wifi_permission_missing)
+        band.status == Status.OK -> band.value?.raw() ?: text(R.string.wifi_unknown)
+        else -> band.reason?.raw() ?: text(R.string.wifi_unknown)
     }
-    return WifiQuality(Tone.IDLE, text, "No Wi-Fi link to rate right now")
+    return WifiQuality(Tone.IDLE, shown, text(R.string.wifi_hint_none))
 }

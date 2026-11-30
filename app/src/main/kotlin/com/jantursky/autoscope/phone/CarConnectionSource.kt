@@ -1,5 +1,6 @@
 package com.jantursky.autoscope.phone
 
+import java.util.Locale
 import com.jantursky.autoscope.core.Field
 import com.jantursky.autoscope.core.FieldSource
 import com.jantursky.autoscope.core.Group
@@ -14,7 +15,7 @@ class CarConnectionSource(
     override fun read(): List<Field> {
         val state = tracker.current()
             ?: return LABELS.map { Field.unavailable(it, SOURCE, "No connection value received yet") }
-        val connectedFor = state.connectedSince?.let { formatDuration(clock() - it) } ?: "-"
+        val connectedFor = state.connectedSince?.let { formatDuration(clock() - it, Locale.ROOT) } ?: "-"
         return listOf(
             Field.ok(LABELS[0], connectionTypeName(state.type), SOURCE),
             Field.ok(LABELS[1], connectedFor, "$SOURCE (since last transition to connected)"),

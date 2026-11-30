@@ -1,5 +1,6 @@
 package com.jantursky.autoscope.phone
 
+import com.jantursky.autoscope.R
 import java.time.ZoneOffset
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -23,9 +24,9 @@ class ConnectionTimelineTest {
         val t = timeline(ConnectionEvent(off, 0), ConnectionEvent(projection, 10 * minute), ConnectionEvent(off, 22 * minute))
         assertEquals(
             listOf(
-                TimelineRow("12:22:00", "Not connected", "now"),
-                TimelineRow("12:10:00", "Projection (Android Auto)", "12 min"),
-                TimelineRow("12:00:00", "Not connected", "10 min"),
+                TimelineRow("12:22:00", text(R.string.conn_not_connected), text(R.string.timeline_now)),
+                TimelineRow("12:10:00", text(R.string.conn_projection), text(R.string.span_minutes, 12L)),
+                TimelineRow("12:00:00", text(R.string.conn_not_connected), text(R.string.span_minutes, 10L)),
             ),
             t.rows,
         )
@@ -56,11 +57,11 @@ class ConnectionTimelineTest {
     }
 
     @Test fun spansAreRoundedDown() {
-        assertEquals("45 s", formatSpan(45_999))
-        assertEquals("1 min", formatSpan(60_000))
-        assertEquals("12 min", formatSpan(12 * minute + 59_000))
-        assertEquals("1 h 05 min", formatSpan(65 * minute))
-        assertEquals("2 h", formatSpan(120 * minute))
-        assertEquals("0 s", formatSpan(-5))
+        assertEquals("45 s", formatSpan(45_999).en)
+        assertEquals("1 min", formatSpan(60_000).en)
+        assertEquals("12 min", formatSpan(12 * minute + 59_000).en)
+        assertEquals("1 h 05 min", formatSpan(65 * minute).en)
+        assertEquals("2 h", formatSpan(120 * minute).en)
+        assertEquals("0 s", formatSpan(-5).en)
     }
 }

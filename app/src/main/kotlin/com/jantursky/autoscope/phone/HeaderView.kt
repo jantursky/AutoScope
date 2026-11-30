@@ -45,12 +45,13 @@ internal class HeaderView(
             addView(menuButton, LayoutParams(context.dp(48), context.dp(48)))
         }
         addView(bar)
-        bind(ConnectionPill("Not connected", PillKind.DISCONNECTED), "")
+        bind(ConnectionPill(text(R.string.pill_not_connected), PillKind.DISCONNECTED), "")
     }
 
     fun bind(state: ConnectionPill, updatedAt: String) {
-        pill.setTextIfChanged(state.text)
-        pill.contentDescription = context.getString(R.string.connection_status, state.text)
+        val pillText = state.text.resolve(context)
+        pill.setTextIfChanged(pillText)
+        pill.contentDescription = context.getString(R.string.connection_status, pillText)
         updated.setTextIfChanged(updatedAt)
         updated.contentDescription = if (updatedAt.isEmpty()) null else context.getString(R.string.updated_at, updatedAt)
         val connected = state.kind == PillKind.CONNECTED

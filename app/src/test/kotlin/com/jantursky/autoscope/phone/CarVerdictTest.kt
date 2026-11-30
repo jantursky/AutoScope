@@ -1,5 +1,6 @@
 package com.jantursky.autoscope.phone
 
+import com.jantursky.autoscope.R
 import com.jantursky.autoscope.CarTelemetry
 import com.jantursky.autoscope.Reading
 import com.jantursky.autoscope.core.Field
@@ -34,13 +35,13 @@ class CarVerdictTest {
     @Test fun connectedWithoutACarSessionIsMediaOnly() {
         val hardware = listOf(Field.unavailable("Make", "s", NO_CAR_SESSION), Field.unavailable("Speed", "s", NO_CAR_SESSION))
         val verdict = carVerdict(snapshot(hardware = hardware), CarTelemetry.EMPTY)
-        assertEquals("Media only", verdict.word)
+        assertEquals("Media only", verdict.word.en)
         assertEquals(Tone.IDLE, verdict.tone)
     }
 
     @Test fun noSessionIsCalmGreyWithoutRows() {
         val verdict = carVerdict(Snapshot.EMPTY, CarTelemetry.EMPTY)
-        assertEquals("No car session", verdict.word)
+        assertEquals("No car session", verdict.word.en)
         assertEquals(Tone.IDLE, verdict.tone)
         assertTrue(verdict.missing.isEmpty())
         assertTrue(verdictRows(verdict).isEmpty())
@@ -48,71 +49,71 @@ class CarVerdictTest {
 
     @Test fun allValuesPresentIsReady() {
         val verdict = carVerdict(snapshot(), healthy())
-        assertEquals("Ready", verdict.word)
+        assertEquals("Ready", verdict.word.en)
         assertEquals(Tone.GOOD, verdict.tone)
         assertEquals(LinkKind.PROJECTION, verdict.link)
         assertTrue(verdict.missing.isEmpty())
-        assertEquals("ready, not opened yet", verdict.touch)
+        assertEquals("ready, not opened yet", verdict.touch.en)
     }
 
     @Test fun countsOkHardwareFieldsOutOfTotal() {
         val verdict = carVerdict(snapshot(), healthy())
         assertEquals(1, verdict.hardwareOk)
         assertEquals(2, verdict.hardwareTotal)
-        assertEquals("1 of 2 OK", verdictRows(verdict).first { it.key == "values" }.value)
+        assertEquals("1 of 2 OK", verdictRows(verdict).first { it.key == "values" }.value.en)
     }
 
     @Test fun missingPermissionIsPartlyWorkingAndNamesTheValue() {
         val t = healthy().copy(speedMetersPerSecond = Reading.missing(Status.PERMISSION_MISSING, "Missing permission: CAR_SPEED"))
         val verdict = carVerdict(snapshot(), t)
-        assertEquals("Partly working", verdict.word)
+        assertEquals("Partly working", verdict.word.en)
         assertEquals(Tone.WARNING, verdict.tone)
-        assertEquals(listOf(MissingValue("Speed", "permission missing", StatusStyle.WARNING)), verdict.missing)
+        assertEquals(listOf(MissingValue(text(R.string.row_speed), text(R.string.reason_permission_missing), StatusStyle.WARNING)), verdict.missing)
     }
 
     @Test fun valuesTheCarDoesNotReportStayReadyButAreListed() {
         val unreported = Reading.missing<Boolean>(Status.UNAVAILABLE, "no listener data")
         val t = healthy().copy(chargePortOpen = unreported, chargePortConnected = unreported)
         val verdict = carVerdict(snapshot(), t)
-        assertEquals("Ready", verdict.word)
-        assertEquals(listOf(MissingValue("EV charge port", "not reported", StatusStyle.MUTED)), verdict.missing)
+        assertEquals("Ready", verdict.word.en)
+        assertEquals(listOf(MissingValue(text(R.string.missing_ev_charge_port), text(R.string.reason_not_reported), StatusStyle.MUTED)), verdict.missing)
     }
 
     @Test fun unsupportedByHostIsInformationNotAProblem() {
         val t = healthy().copy(rangeMeters = Reading.missing(Status.NOT_SUPPORTED_BY_HOST, "API level 3"))
         val verdict = carVerdict(snapshot(), t)
         assertEquals(Tone.GOOD, verdict.tone)
-        assertEquals("not supported by host", verdict.missing.single().reason)
+        assertEquals("not supported by host", verdict.missing.single().reason.en)
     }
 
     @Test fun touchTesterWithoutSurfaceIsAProblem() {
         val touch = Field.unavailable("Touch tester", "s", "Map screen opened, but the host provided no surface within 5 s")
         val verdict = carVerdict(snapshot(touch = touch), healthy())
         assertEquals(Tone.WARNING, verdict.tone)
-        assertEquals("not available", verdict.touch)
+        assertEquals("not available", verdict.touch.en)
     }
 
     @Test fun touchTesterNotSupportedIsNotAProblem() {
         val touch = Field.notSupported("Touch tester", "s", "needs level 7")
         val verdict = carVerdict(snapshot(touch = touch), healthy())
         assertEquals(Tone.GOOD, verdict.tone)
-        assertEquals("not supported by host", verdict.touch)
+        assertEquals("not supported by host", verdict.touch.en)
     }
 
     @Test fun missingTouchFieldReadsAsNotReported() {
-        assertEquals("not reported", carVerdict(snapshot(touch = null), healthy()).touch)
+        assertEquals("not reported", carVerdict(snapshot(touch = null), healthy()).touch.en)
     }
 
     @Test fun rowsListLinkCountTouchThenMissing() {
         val t = healthy().copy(gForceX = Reading.noSession())
         val rows = verdictRows(carVerdict(snapshot(), t))
-        assertEquals(listOf("link", "values", "touch", "missing:G-force"), rows.map { it.key })
-        assertEquals("Android Auto (projection)", rows.first().value)
-        assertEquals("no car session", rows.last().value)
+        assertEquals(listOf("link", "values", "touch", "missing:0"), rows.map { it.key })
+        assertEquals("Android Auto (projection)", rows.first().value.en)
+        assertEquals("no car session", rows.last().value.en)
     }
 
     @Test fun energyFallsBackToFuelWhenThereIsNoBattery() {
         val t = healthy().copy(batteryFraction = Reading.noSession(), fuelFraction = Reading.of(0.4f))
-        assertTrue(carVerdict(snapshot(), t).missing.none { it.label == "Energy level" })
+        assertTrue(carVerdict(snapshot(), t).missing.none { it.label.en == "Energy level" })
     }
 }

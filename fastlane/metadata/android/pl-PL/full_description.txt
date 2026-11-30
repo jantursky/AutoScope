@@ -1,0 +1,7 @@
+AutoScope działa na ekranie auta przez Android Auto i pokazuje, co zgłaszają host, wyświetlacz, warstwa dotyku i sprzęt auta. Aplikacja na telefonie pokazuje ten sam raport na żywo, z kartą werdyktu, widokiem auta z góry, osią czasu połączenia i jakością Wi-Fi, a zapisuje go jako JSON i tekst.
+
+To narzędzie dla programistów do użytku osobistego. Wszystko zostaje na urządzeniu: aplikacja nie ma uprawnienia do sieci ani analityki.
+
+Strona auta: Przegląd, Ekran, Sprzęt i Więcej (test dotyku, panel wizualny, czujniki, sieć, uprawnienia, dziennik). Wymaga trybu programisty w Android Auto i włączonych „Nieznanych źródeł”.
+
+Interfejs telefonu jest dostępny w ponad 30 językach. Raporty i ekrany w aucie pozostają po angielsku.

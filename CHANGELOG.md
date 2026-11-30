@@ -4,6 +4,17 @@ All notable changes to AutoScope. Format follows [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-11-30
+
+### Added
+- The phone UI is translated into 34 languages besides English: Slovak, Czech, German, Spanish, French, Italian, Polish, Portuguese, Dutch, Russian, Ukrainian, Turkish, Japanese, Korean, Chinese (simplified and traditional), Hindi, Indonesian, Vietnamese, Thai, Swedish, Danish, Norwegian, Finnish, Greek, Hungarian, Romanian, Bulgarian, Croatian, Slovenian, Lithuanian, Latvian, Estonian and Catalan. Only the Slovak text is by the maintainer; the rest is machine-drafted and not reviewed by native speakers. On Android 13 and later the language can be set per app.
+- Google Play listing text in the same languages.
+- Lint fails the build when a language lacks a string or has an extra one.
+
+### Changed
+- Numbers the phone computes itself, such as durations and speeds, follow the device locale.
+- Saved reports, field labels and values, and the car screens stay English so reports compare across devices.
+
 ## [1.4.0] - 2026-11-30
 
 ### Added

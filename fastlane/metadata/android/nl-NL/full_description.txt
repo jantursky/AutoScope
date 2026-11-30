@@ -1,0 +1,7 @@
+AutoScope draait via Android Auto op het autoscherm en laat zien wat de host, het display, de touchlaag en de autohardware melden. De app op de telefoon toont hetzelfde live rapport, met een oordeelkaart, de auto van bovenaf, de verbindingstijdlijn en de wifikwaliteit, en slaat het op als JSON en tekst.
+
+Het is een ontwikkelaarstool voor persoonlijk gebruik. Alles blijft op het apparaat: geen netwerkautorisatie en geen analyse.
+
+Autokant: Overzicht, Scherm, Hardware en Meer (touchtest, visueel dashboard, sensoren, netwerk, autorisaties, logboek). Vereist de ontwikkelaarsmodus in Android Auto en ingeschakelde "Onbekende bronnen".
+
+De interface van de telefoon is beschikbaar in meer dan 30 talen. Rapporten en autoschermen blijven Engels.

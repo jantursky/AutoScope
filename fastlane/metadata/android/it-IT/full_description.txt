@@ -1,0 +1,7 @@
+AutoScope gira sullo schermo dell'auto tramite Android Auto e mostra cosa segnalano l'host, il display, il livello touch e l'hardware dell'auto. L'app sul telefono mostra lo stesso report in tempo reale, con una scheda di verdetto, l'auto vista dall'alto, la cronologia della connessione e la qualità del Wi-Fi, e lo salva come JSON e testo.
+
+È uno strumento per sviluppatori a uso personale. Tutto resta sul dispositivo: nessun permesso di rete e nessuna analisi.
+
+Lato auto: Panoramica, Schermo, Hardware e Altro (test touch, dashboard visiva, sensori, rete, permessi, registro). Richiede la modalità sviluppatore in Android Auto e "Origini sconosciute" attivata.
+
+L'interfaccia del telefono è disponibile in più di 30 lingue. I report e gli schermi dell'auto restano in inglese.

@@ -1,5 +1,6 @@
 package com.jantursky.autoscope.phone
 
+import com.jantursky.autoscope.R
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -13,7 +14,7 @@ private const val MIN_SEGMENT_SHARE = 0.03f
 private val TIME = DateTimeFormatter.ofPattern("HH:mm:ss")
 
 /** One list row: when the state began, the state, and how long it lasted ("now" while it still lasts). */
-data class TimelineRow(val time: String, val state: String, val duration: String)
+data class TimelineRow(val time: String, val state: UiText, val duration: UiText)
 
 /** One stretch of the bar. [share] of the full width, [connected] colors it green, otherwise grey. */
 data class BarSegment(val connected: Boolean, val share: Float)
@@ -31,7 +32,7 @@ fun connectionTimeline(events: List<ConnectionEvent>, nowMono: Long, nowWall: Lo
     val ends = recent.drop(1).map { it.at } + null
     val rows = recent.zip(ends).map { (event, end) ->
         val started = Instant.ofEpochMilli(nowWall - (nowMono - event.at))
-        TimelineRow(formatter.format(started), connectionTypeName(event.type), end?.let { formatSpan(it - event.at) } ?: "now")
+        TimelineRow(formatter.format(started), connectionTypeText(event.type), end?.let { formatSpan(it - event.at) } ?: text(R.string.timeline_now))
     }
     val lengths = recent.zip(ends).map { (event, end) -> ((end ?: nowMono) - event.at).coerceAtLeast(0).toFloat() }
     val total = lengths.sum()
@@ -43,20 +44,19 @@ fun connectionTimeline(events: List<ConnectionEvent>, nowMono: Long, nowWall: Lo
 }
 
 /** "45 s", "12 min", "1 h 05 min", "2 h". Rounds down. */
-fun formatSpan(millis: Long): String {
+fun formatSpan(millis: Long): UiText {
     val seconds = millis.coerceAtLeast(0) / 1000
     val minutes = seconds / 60
     return when {
-        minutes < 1 -> "$seconds s"
-        minutes < 60 -> "$minutes min"
-        minutes % 60 == 0L -> "${minutes / 60} h"
-        else -> "${minutes / 60} h ${"%02d".format(minutes % 60)} min"
+        minutes < 1 -> text(R.string.span_seconds, seconds)
+        minutes < 60 -> text(R.string.span_minutes, minutes)
+        minutes % 60 == 0L -> text(R.string.span_hours, minutes / 60)
+        else -> text(R.string.span_hours_minutes, minutes / 60, minutes % 60)
     }
 }
 
 /** One sentence for screen readers: how many changes and the latest state; the list below the bar has the rest. */
-fun describeTimeline(timeline: ConnectionTimeline): String {
-    val latest = timeline.rows.firstOrNull() ?: return "No connection changes yet"
-    val count = timeline.rows.size
-    return "$count connection ${if (count == 1) "change" else "changes"}, latest ${latest.state} since ${latest.time}"
+fun describeTimeline(timeline: ConnectionTimeline): UiText {
+    val latest = timeline.rows.firstOrNull() ?: return text(R.string.timeline_described_empty)
+    return text(R.string.timeline_described, timeline.rows.size, latest.state, latest.time)
 }

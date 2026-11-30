@@ -1,0 +1,1 @@
+The phone app is now translated into 34 languages, and numbers follow the device locale. Reports and the car screens stay in English.

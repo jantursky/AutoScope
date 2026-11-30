@@ -1,0 +1,7 @@
+AutoScope darbojas automašīnas ekrānā, izmantojot Android Auto, un rāda, ko ziņo resursdators, displejs, pieskārienu slānis un automašīnas aparatūra. Tālruņa lietotne rāda to pašu pārskatu reāllaikā ar secinājuma karti, automašīnu no augšas, savienojuma laika joslu un Wi-Fi kvalitāti, kā arī saglabā to kā JSON un tekstu.
+
+Šis ir izstrādātāja rīks personiskai lietošanai. Viss paliek ierīcē: nav tīkla atļaujas un nav analītikas.
+
+Automašīnas puse: Pārskats, Ekrāns, Aparatūra un Vairāk (pieskārienu tests, vizuālais informācijas panelis, sensori, tīkls, atļaujas, žurnāls). Vajadzīgs izstrādātāja režīms Android Auto un ieslēgti „Nezināmi avoti“.
+
+Tālruņa saskarne ir pieejama vairāk nekā 30 valodās. Pārskati un automašīnas ekrāni paliek angļu valodā.

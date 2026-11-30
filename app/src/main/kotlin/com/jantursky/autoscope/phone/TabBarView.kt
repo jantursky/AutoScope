@@ -62,7 +62,7 @@ internal class TabBarView(context: Context, private val onSelect: (TabId) -> Uni
     }
 
     fun bind(tabs: List<TabModel>, selected: TabId) {
-        val ids = tabs.map { it.id.key to it.title }
+        val ids = tabs.map { it.id.key to it.title.resolve(context) }
         if (ids != shown) {
             shown = ids
             tabRow.removeAllViews()
@@ -107,7 +107,7 @@ internal class TabBarView(context: Context, private val onSelect: (TabId) -> Uni
         private val position: Int,
         onClick: () -> Unit,
     ) : LinearLayout(context) {
-        private val title = context.label(14f, R.color.text_secondary).apply { text = model.title }
+        private val title = context.label(14f, R.color.text_secondary).apply { text = model.title.resolve(context) }
         private val badge = context.label(11f, R.color.status_warning, bold = true).apply { visibility = View.GONE }
 
         init {
@@ -137,7 +137,7 @@ internal class TabBarView(context: Context, private val onSelect: (TabId) -> Uni
             title.typeface = if (selected) Typeface.create(Typeface.DEFAULT, MEDIUM_WEIGHT, false) else Typeface.DEFAULT
             badge.visibility = if (problems > 0) View.VISIBLE else View.GONE
             badge.setTextIfChanged(problems.toString())
-            contentDescription = describeTab(tab) { title, count -> context.getString(R.string.tab_problems, title, count) }
+            contentDescription = describeTab(tab).resolve(context)
         }
     }
 

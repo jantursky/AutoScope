@@ -1,0 +1,7 @@
+AutoScope rulează pe ecranul mașinii prin Android Auto și arată ce raportează host-ul, ecranul, stratul tactil și hardware-ul mașinii. Aplicația de pe telefon arată același raport live, cu un card de verdict, o mașină văzută de sus, cronologia conexiunii și calitatea Wi-Fi, și îl salvează ca JSON și text.
+
+Este un instrument pentru dezvoltatori, pentru uz personal. Totul rămâne pe dispozitiv: nu există permisiune de rețea și nu există analiză a utilizării.
+
+În mașină: Overview, Screen, Hardware și More (test tactil, tablou de bord vizual, senzori, rețea, permisiuni, jurnal). Necesită modul pentru dezvoltatori în Android Auto și „Surse necunoscute” activat.
+
+Interfața de pe telefon este disponibilă în peste 30 de limbi. Rapoartele și ecranele mașinii rămân în engleză.

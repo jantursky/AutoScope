@@ -1,0 +1,7 @@
+AutoScope chạy trên màn hình ô tô thông qua Android Auto và hiển thị những gì host, màn hình, lớp cảm ứng và phần cứng ô tô báo cáo. Ứng dụng trên điện thoại hiển thị cùng báo cáo trực tiếp đó, kèm thẻ kết luận, hình ô tô nhìn từ trên xuống, dòng thời gian kết nối và chất lượng Wi-Fi, đồng thời lưu báo cáo dưới dạng JSON và văn bản.
+
+Đây là công cụ dành cho nhà phát triển, dùng cho mục đích cá nhân. Mọi thứ nằm trên thiết bị: không có quyền mạng và không có phân tích.
+
+Phía ô tô: Tổng quan, Màn hình, Phần cứng và Thêm (kiểm tra cảm ứng, bảng điều khiển trực quan, cảm biến, mạng, quyền, nhật ký). Cần bật chế độ nhà phát triển trong Android Auto và bật "Unknown sources".
+
+Giao diện điện thoại có hơn 30 ngôn ngữ. Báo cáo và màn hình ô tô vẫn bằng tiếng Anh.

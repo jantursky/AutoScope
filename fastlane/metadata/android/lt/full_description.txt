@@ -1,0 +1,7 @@
+AutoScope veikia automobilio ekrane per Android Auto ir rodo, ką praneša pagrindinis įrenginys, ekranas, lietimo sluoksnis ir automobilio aparatinė įranga. Telefono programa rodo tą pačią ataskaitą realiuoju laiku su verdikto kortele, automobiliu iš viršaus, ryšio laiko juosta ir Wi-Fi kokybe bei išsaugo ją kaip JSON ir tekstą.
+
+Tai kūrėjo įrankis asmeniniam naudojimui. Viskas lieka įrenginyje: nėra tinklo leidimo ir nėra analitikos.
+
+Automobilio pusė: Apžvalga, Ekranas, Aparatinė įranga ir Daugiau (lietimo bandymas, vizualinė prietaisų skydelis, jutikliai, tinklas, leidimai, žurnalas). Reikia kūrėjo režimo Android Auto ir įjungtų „Nežinomų šaltinių“.
+
+Telefono sąsaja pasiekiama daugiau nei 30 kalbų. Ataskaitos ir automobilio ekranai lieka anglų kalba.

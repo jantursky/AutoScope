@@ -1,5 +1,6 @@
 package com.jantursky.autoscope.phone
 
+import com.jantursky.autoscope.R
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -10,11 +11,17 @@ import java.util.Locale
 private val ID_PATTERN = Regex("""autoscope-(\d{8}-\d{6}-\d{3})-(.*)""")
 private val STAMP = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss-SSS")
 
-/** Title, time line and the user's note (null when none) of a saved report row. */
-data class SavedReportLabel(val title: String, val whenText: String, val note: String? = null) {
+/**
+ * Title, date, how long ago ([relative], null for foreign ids) and the user's note (null when none) of a saved report row.
+ */
+data class SavedReportLabel(val title: UiText, val date: String, val relative: UiText?, val note: String? = null) {
+    /** "30 Nov, 12:00:01  ·  5 min ago", or null when the id carries no time. */
+    val whenText: UiText? get() = relative?.let { text(R.string.report_when, date, it) }
+
     /** Short name that tells reports apart in a comparison: the note when there is one, else the title, then the date. */
-    val name: String get() = listOf(note ?: title, whenText.substringBefore("  ·")).filter { it.isNotEmpty() }.let {
-        if (it.size == 2) "${it[0]} (${it[1]})" else it.joinToString()
+    val name: UiText get() {
+        val first = note?.raw() ?: title
+        return if (date.isEmpty()) first else text(R.string.report_name, first, date)
     }
 }
 
@@ -25,32 +32,32 @@ fun reportInstant(id: String): Instant? {
 }
 
 /** "just now", "5 min ago", "3 h ago", "2 d ago". */
-fun relativeTime(then: Instant, now: Instant): String {
+fun relativeTime(then: Instant, now: Instant): UiText {
     val minutes = (now.epochSecond - then.epochSecond).coerceAtLeast(0) / 60
     return when {
-        minutes < 1 -> "just now"
-        minutes < 60 -> "$minutes min ago"
-        minutes < 60 * 24 -> "${minutes / 60} h ago"
-        else -> "${minutes / (60 * 24)} d ago"
+        minutes < 1 -> text(R.string.relative_now)
+        minutes < 60 -> text(R.string.relative_minutes, minutes)
+        minutes < 60 * 24 -> text(R.string.relative_hours, minutes / 60)
+        else -> text(R.string.relative_days, minutes / (60 * 24))
     }
 }
 
 /** Slug prefixes of the "Connection: <type>" reasons that [ConnectionSnapshotter] saves, in id form (the slug is cut at 32 chars). */
 private val CONNECTION_TITLES = listOf(
-    "connection-not-connected" to "Disconnected",
-    "connection-projection" to "Connected via Android Auto",
-    "connection-native" to "Connected natively",
+    "connection-not-connected" to R.string.report_disconnected,
+    "connection-projection" to R.string.report_connected_projection,
+    "connection-native" to R.string.report_connected_native,
 )
 
 /** Reason part of the id as a title: connection reasons read as events, others as "phone-button" becomes "Phone button". */
-internal fun reportTitle(id: String): String {
+internal fun reportTitle(id: String): UiText {
     val slug = ID_PATTERN.matchEntire(id)?.groupValues?.get(2).orEmpty()
-    CONNECTION_TITLES.firstOrNull { slug.startsWith(it.first) }?.let { return it.second }
-    return slug.replace('-', ' ').replaceFirstChar { it.titlecase(Locale.ROOT) }.ifEmpty { id }
+    CONNECTION_TITLES.firstOrNull { slug.startsWith(it.first) }?.let { return text(it.second) }
+    return slug.replace('-', ' ').replaceFirstChar { it.titlecase(Locale.ROOT) }.ifEmpty { id }.raw()
 }
 
 fun savedReportLabel(id: String, now: Instant, zone: ZoneId, locale: Locale, note: String? = null): SavedReportLabel {
-    val instant = reportInstant(id) ?: return SavedReportLabel(id, "", note)
+    val instant = reportInstant(id) ?: return SavedReportLabel(id.raw(), "", null, note)
     val clock = DateTimeFormatter.ofPattern("d MMM, HH:mm:ss", locale).withZone(zone).format(instant)
-    return SavedReportLabel(reportTitle(id), "$clock  ·  ${relativeTime(instant, now)}", note)
+    return SavedReportLabel(reportTitle(id), clock, relativeTime(instant, now), note)
 }

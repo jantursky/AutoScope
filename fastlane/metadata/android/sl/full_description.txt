@@ -1,0 +1,7 @@
+AutoScope teče na zaslonu v avtu prek Android Auto in prikazuje, kaj sporočajo gostitelj, zaslon, plast za dotik in strojna oprema avtomobila. Aplikacija v telefonu prikazuje isto poročilo v živo, s karticami z oceno, avtomobilom iz ptičje perspektive, časovnico povezave in kakovostjo Wi-Fi, ter ga shrani kot JSON in besedilo.
+
+To je razvijalsko orodje za osebno rabo. Vse ostane v napravi: ni dovoljenja za omrežje in ni analitike.
+
+Stran avtomobila: Pregled, Zaslon, Strojna oprema in Več (preizkus dotika, vizualna nadzorna plošča, senzorji, omrežje, dovoljenja, dnevnik). Potrebuje razvijalski način v Android Auto in vklopljene »Neznane vire«.
+
+Uporabniški vmesnik telefona je na voljo v več kot 30 jezikih. Poročila in zasloni v avtu ostanejo v angleščini.

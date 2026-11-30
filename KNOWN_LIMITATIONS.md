@@ -52,6 +52,7 @@ What that Mazda reports: make, year, a hashed model and the screen size; display
 - Copy report, Delete and Delete all are covered by unit tests but were not run on a device.
 - Accessibility: the phone app has TalkBack labels, 48 dp touch targets, a header that wraps at 320 dp and font scale 1.3, and no tab animation when system animations are off. These were checked by unit tests and layout reasoning, not yet with TalkBack on a device. The car screens are drawn by the host.
 - Report file names cut the reason after 32 characters.
+- Languages: the phone UI is translated into 34 languages besides English (no right-to-left languages yet). Saved reports, field labels, values, reasons and the car screen stay English so reports compare across devices, so field values on the phone rows are English too. Numbers the phone computes itself follow the device locale. Apart from Slovak, the text is machine-assisted and not reviewed by native speakers. The car drawing on the Car tab does not wrap text, so a long translated "no car session" hint may be cut on very narrow screens (not checked on a device).
 
 ## Distribution
 

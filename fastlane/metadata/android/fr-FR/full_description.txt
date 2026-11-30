@@ -1,0 +1,7 @@
+AutoScope s'exécute sur l'écran de la voiture via Android Auto et montre ce que signalent l'hôte, l'écran, la couche tactile et le matériel de la voiture. L'appli du téléphone affiche le même rapport en direct, avec une carte de verdict, une voiture vue de dessus, l'historique de connexion et la qualité du Wi-Fi, et l'enregistre en JSON et en texte.
+
+C'est un outil de développeur à usage personnel. Tout reste sur l'appareil : aucune autorisation réseau, aucune analyse.
+
+Côté voiture : Aperçu, Écran, Matériel et Plus (test tactile, tableau de bord visuel, capteurs, réseau, autorisations, journal). Nécessite le mode développeur dans Android Auto et « Sources inconnues » activé.
+
+L'interface du téléphone est disponible en plus de 30 langues. Les rapports et les écrans de la voiture restent en anglais.

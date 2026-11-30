@@ -15,11 +15,11 @@ class TabModelTest {
 
     @Test fun groupTabsComeFirstInGroupOrderThenFixedPages() {
         val tabs = tabModels(groups(Group.PHONE to listOf(ok), Group.HOST to listOf(ok)))
-        assertEquals(listOf("Car", "Host and library", "Phone", "Changes", "Reports", "Help"), tabs.map { it.title })
+        assertEquals(listOf("Car", "Host and library", "Phone", "Changes", "Reports", "Help"), tabs.map { it.title.en })
     }
 
     @Test fun withoutDataOnlyFixedPagesExist() {
-        assertEquals(listOf("Car", "Changes", "Reports", "Help"), tabModels(emptyList()).map { it.title })
+        assertEquals(listOf("Car", "Changes", "Reports", "Help"), tabModels(emptyList()).map { it.title.en })
     }
 
     @Test fun badgeCountsProblemsButNotWaitingForCar() {

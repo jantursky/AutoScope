@@ -67,6 +67,12 @@ The phone app shows the same live report in plain Views, with a light, dark or s
 - **Reports**: saved reports. Tap to share, long press to add a note (up to 60 characters, for example the car and connection) or delete, or delete all. Compare picks any two reports and shows what was added, removed or changed, with the older one as the baseline; the comparison can be shared as text.
 - **Help**: setup steps.
 
+## Languages
+
+The phone UI comes in English and 34 other languages (see the `values-*` folders in `app/src/main/res/`). It follows the device language, or the per-app language setting on Android 13 and later, and shows English for any other language. The maintainer wrote the Slovak text. The other translations were drafted with machine help and no native speaker has reviewed them, so corrections are welcome as pull requests to `app/src/main/res/values-<language>/strings.xml`. Lint fails the build when a language lacks a string or has an extra one.
+
+Saved reports, field labels and values, and everything on the car screen stay English, so reports from different devices can still be compared. The Google Play listing is translated in `fastlane/metadata/android/`.
+
 ## Setup
 
 ### One command

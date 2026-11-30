@@ -23,7 +23,7 @@ private const val ARROW_ALPHA = 200
 
 /** To-scale drawing of the car display with its usable areas; dimmed with a reason when there is no data. */
 private class ScreenDrawingView(context: Context) : View(context) {
-    private var preview: ScreenPreview = ScreenPreview.Empty(NO_CAR_SESSION)
+    private var preview: ScreenPreview = ScreenPreview.Empty(text(R.string.car_no_session))
     private val density = context.resources.displayMetrics.density
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 2 * density }
@@ -32,13 +32,13 @@ private class ScreenDrawingView(context: Context) : View(context) {
     private val arrow = Path()
 
     init {
-        contentDescription = "${context.getString(R.string.screen_preview_title)}, ${describePreview(preview)}"
+        contentDescription = "${context.getString(R.string.screen_preview_title)}, ${describePreview(preview).resolve(context)}"
     }
 
     fun bind(next: ScreenPreview) {
         if (next == preview) return
         preview = next
-        contentDescription = "${context.getString(R.string.screen_preview_title)}, ${describePreview(next)}"
+        contentDescription = "${context.getString(R.string.screen_preview_title)}, ${describePreview(next).resolve(context)}"
         invalidate()
     }
 
@@ -65,7 +65,7 @@ private class ScreenDrawingView(context: Context) : View(context) {
         canvas.drawRoundRect(rect, radius, radius, fill)
         if (ready == null) {
             text.color = context.color(R.color.text_secondary)
-            canvas.drawText((preview as ScreenPreview.Empty).text, rect.centerX(), rect.centerY() + text.textSize / 3, text)
+            canvas.drawText((preview as ScreenPreview.Empty).text.resolve(context), rect.centerX(), rect.centerY() + text.textSize / 3, text)
             return
         }
         diagonals(canvas)

@@ -1,5 +1,6 @@
 package com.jantursky.autoscope.phone
 
+import com.jantursky.autoscope.R
 import com.jantursky.autoscope.core.DiagnosticsRepository
 import com.jantursky.autoscope.core.EventLog
 import com.jantursky.autoscope.core.ReportStore

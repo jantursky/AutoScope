@@ -1,5 +1,6 @@
 package com.jantursky.autoscope.phone
 
+import com.jantursky.autoscope.R
 import android.content.res.Configuration
 import com.jantursky.autoscope.ThemeMode
 import com.jantursky.autoscope.core.Field
@@ -48,9 +49,9 @@ class ReportModelTest {
             ),
         ).single()
         assertEquals(2, model.issues)
-        assertEquals("broken", model.rows[2].reason)
+        assertEquals("broken", model.rows[2].reason?.en)
         assertNull(model.rows[0].reason)
-        assertEquals("-", model.rows[1].value)
+        assertEquals("-", model.rows[1].value.en)
     }
 
     @Test fun lifecycleIsBounded() {
@@ -70,11 +71,11 @@ class ReportModelTest {
 
     @Test fun pill() {
         fun pill(value: Field?) = connectionPill(snap(Group.CONNECTION to listOfNotNull(value)))
-        assertEquals(ConnectionPill("Projection", PillKind.CONNECTED), pill(Field.ok("Connection type", "Projection (Android Auto)", "s")))
-        assertEquals(ConnectionPill("Native", PillKind.CONNECTED), pill(Field.ok("Connection type", "Native (Android Automotive OS)", "s")))
-        assertEquals(ConnectionPill("Not connected", PillKind.DISCONNECTED), pill(Field.ok("Connection type", "Not connected", "s")))
-        assertEquals(ConnectionPill("Not connected", PillKind.DISCONNECTED), pill(null))
-        assertEquals(ConnectionPill("Not connected", PillKind.DISCONNECTED), pill(Field.unavailable("Connection type", "s", "r")))
+        assertEquals(ConnectionPill(text(R.string.pill_projection), PillKind.CONNECTED, LinkKind.PROJECTION), pill(Field.ok("Connection type", "Projection (Android Auto)", "s")))
+        assertEquals(ConnectionPill(text(R.string.pill_native), PillKind.CONNECTED, LinkKind.NATIVE), pill(Field.ok("Connection type", "Native (Android Automotive OS)", "s")))
+        assertEquals(ConnectionPill(text(R.string.pill_not_connected), PillKind.DISCONNECTED), pill(Field.ok("Connection type", "Not connected", "s")))
+        assertEquals(ConnectionPill(text(R.string.pill_not_connected), PillKind.DISCONNECTED), pill(null))
+        assertEquals(ConnectionPill(text(R.string.pill_not_connected), PillKind.DISCONNECTED), pill(Field.unavailable("Connection type", "s", "r")))
     }
 
     @Test fun reportLabels() {
@@ -82,24 +83,24 @@ class ReportModelTest {
         assertEquals(Instant.parse("2026-11-18T14:32:05.123Z"), reportInstant(id))
         assertNull(reportInstant("whatever"))
         val label = savedReportLabel(id, Instant.parse("2026-11-18T14:37:30Z"), ZoneId.of("UTC"), Locale.ENGLISH)
-        assertEquals("Phone button", label.title)
-        assertEquals("18 Nov, 14:32:05  ·  5 min ago", label.whenText)
-        assertEquals(SavedReportLabel("whatever", ""), savedReportLabel("whatever", Instant.EPOCH, ZoneId.of("UTC"), Locale.ENGLISH))
+        assertEquals("Phone button", label.title.en)
+        assertEquals("18 Nov, 14:32:05  ·  5 min ago", label.whenText?.en)
+        assertEquals(SavedReportLabel("whatever".raw(), "", null), savedReportLabel("whatever", Instant.EPOCH, ZoneId.of("UTC"), Locale.ENGLISH))
     }
 
     @Test fun connectionReasonsBecomeEvents() {
         fun title(slug: String) = reportTitle("autoscope-20261118-143205-123-$slug")
-        assertEquals("Disconnected", title("connection-not-connected"))
-        assertEquals("Connected via Android Auto", title("connection-projection-android-au"))
-        assertEquals("Connected natively", title("connection-native-android-automo"))
-        assertEquals("Mark this moment", title("mark-this-moment"))
+        assertEquals("Disconnected", title("connection-not-connected").en)
+        assertEquals("Connected via Android Auto", title("connection-projection-android-au").en)
+        assertEquals("Connected natively", title("connection-native-android-automo").en)
+        assertEquals("Mark this moment", title("mark-this-moment").en)
     }
 
     @Test fun connectionTypeRowIsOnlyInThePill() {
         val model = groupModels(
             snap(Group.CONNECTION to listOf(Field.ok("Connection type", "Not connected", "s"), Field.ok("Reconnects", 0, "s"))),
         ).single()
-        assertEquals(listOf("Reconnects"), model.rows.map { it.label })
+        assertEquals(listOf("Reconnects"), model.rows.map { it.label.en })
     }
 
     @Test fun themeModeForcesNightBits() {
@@ -112,11 +113,11 @@ class ReportModelTest {
 
     @Test fun relativeTimes() {
         val now = Instant.parse("2026-11-18T12:00:00Z")
-        assertEquals("just now", relativeTime(now.minusSeconds(30), now))
-        assertEquals("59 min ago", relativeTime(now.minusSeconds(59 * 60), now))
-        assertEquals("3 h ago", relativeTime(now.minusSeconds(3 * 3600 + 5), now))
-        assertEquals("2 d ago", relativeTime(now.minusSeconds(2 * 86400), now))
-        assertEquals("just now", relativeTime(now.plusSeconds(100), now))
+        assertEquals("just now", relativeTime(now.minusSeconds(30), now).en)
+        assertEquals("59 min ago", relativeTime(now.minusSeconds(59 * 60), now).en)
+        assertEquals("3 h ago", relativeTime(now.minusSeconds(3 * 3600 + 5), now).en)
+        assertEquals("2 d ago", relativeTime(now.minusSeconds(2 * 86400), now).en)
+        assertEquals("just now", relativeTime(now.plusSeconds(100), now).en)
     }
 }
 
@@ -126,11 +127,11 @@ class SavedReportNoteLabelTest {
 
     @Test fun noteIsCarriedAndNamesTheReport() {
         assertEquals("Mazda CX-5, USB", label("Mazda CX-5, USB").note)
-        assertEquals("Mazda CX-5, USB (1 Jan, 10:00:00)", label("Mazda CX-5, USB").name)
+        assertEquals("Mazda CX-5, USB (1 Jan, 10:00:00)", label("Mazda CX-5, USB").name.en)
     }
 
     @Test fun withoutNoteTheTitleNamesIt() {
         assertEquals(null, label(null).note)
-        assertEquals("Phone button (1 Jan, 10:00:00)", label(null).name)
+        assertEquals("Phone button (1 Jan, 10:00:00)", label(null).name.en)
     }
 }

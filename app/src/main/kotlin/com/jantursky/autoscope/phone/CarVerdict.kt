@@ -1,6 +1,8 @@
 package com.jantursky.autoscope.phone
 
+import androidx.annotation.StringRes
 import com.jantursky.autoscope.CarTelemetry
+import com.jantursky.autoscope.R
 import com.jantursky.autoscope.Reading
 import com.jantursky.autoscope.core.Field
 import com.jantursky.autoscope.core.Group
@@ -10,21 +12,21 @@ import com.jantursky.autoscope.core.Status
 internal const val TOUCH_TESTER_LABEL = "Touch tester"
 
 /** A car value that has no reading, with the short reason and how calmly to show it. */
-data class MissingValue(val label: String, val reason: String, val style: StatusStyle)
+data class MissingValue(val label: UiText, val reason: UiText, val style: StatusStyle)
 
 /**
  * One-glance summary of how well this car session works. [tone] is amber only for real problems (a missing
  * permission, a touch tester without a surface); values the car simply does not report are listed but calm.
  */
 data class CarVerdict(
-    val word: String,
+    val word: UiText,
     val tone: Tone,
-    val summary: String,
+    val summary: UiText,
     val link: LinkKind,
     val hardwareOk: Int,
     val hardwareTotal: Int,
     val missing: List<MissingValue>,
-    val touch: String,
+    val touch: UiText,
     val touchStyle: StatusStyle,
 )
 
@@ -46,10 +48,10 @@ fun carVerdict(snapshot: Snapshot, telemetry: CarTelemetry): CarVerdict {
     val mediaOnly = connected && hardware.isNotEmpty() && hardware.all { it.reason == NO_CAR_SESSION }
     val problem = touchProblem || missing.any { it.style == StatusStyle.WARNING }
     val (word, tone, summary) = when {
-        !connected -> Triple("No car session", Tone.IDLE, "Connect to Android Auto to check this car")
-        mediaOnly -> Triple("Media only", Tone.IDLE, "Car data needs the car app, which this car does not start")
-        problem -> Triple("Partly working", Tone.WARNING, "Some values need attention")
-        else -> Triple("Ready", Tone.GOOD, "No problems found")
+        !connected -> Triple(text(R.string.verdict_no_session), Tone.IDLE, text(R.string.verdict_no_session_summary))
+        mediaOnly -> Triple(text(R.string.verdict_media_only), Tone.IDLE, text(R.string.verdict_media_only_summary))
+        problem -> Triple(text(R.string.verdict_partly), Tone.WARNING, text(R.string.verdict_partly_summary))
+        else -> Triple(text(R.string.verdict_ready), Tone.GOOD, text(R.string.verdict_ready_summary))
     }
     return CarVerdict(
         word = word,
@@ -67,44 +69,47 @@ fun carVerdict(snapshot: Snapshot, telemetry: CarTelemetry): CarVerdict {
 /** Rows of the verdict card; none without a car session, where the verdict word says it all. */
 fun verdictRows(verdict: CarVerdict): List<RowModel> {
     if (verdict.link == LinkKind.NONE) return emptyList()
-    val count = if (verdict.hardwareTotal == 0) "-" else "${verdict.hardwareOk} of ${verdict.hardwareTotal} OK"
+    val count = if (verdict.hardwareTotal == 0) "-".raw() else text(R.string.car_values_count, verdict.hardwareOk, verdict.hardwareTotal)
     return listOf(
-        RowModel("link", "Link", linkText(verdict.link), null, StatusStyle.NONE),
-        RowModel("values", "Car values", count, null, StatusStyle.NONE),
-        RowModel("touch", TOUCH_TESTER_LABEL, verdict.touch, null, verdict.touchStyle),
-    ) + verdict.missing.map { RowModel("missing:${it.label}", it.label, it.reason, null, it.style) }
+        RowModel("link", text(R.string.row_link), linkText(verdict.link), null, StatusStyle.NONE),
+        RowModel("values", text(R.string.car_values), count, null, StatusStyle.NONE),
+        RowModel("touch", text(R.string.touch_tester), verdict.touch, null, verdict.touchStyle),
+    ) + verdict.missing.mapIndexed { index, it -> RowModel("missing:$index", it.label, it.reason, null, it.style) }
 }
 
 private fun linkText(link: LinkKind) = when (link) {
-    LinkKind.PROJECTION -> "Android Auto (projection)"
-    LinkKind.NATIVE -> "Android Automotive (native)"
-    LinkKind.NONE -> "Not connected"
+    LinkKind.PROJECTION -> text(R.string.link_projection)
+    LinkKind.NATIVE -> text(R.string.link_native)
+    LinkKind.NONE -> text(R.string.pill_not_connected)
 }
 
-private fun touchText(touch: Field?): String = when {
-    touch == null -> "not reported"
-    touch.status == Status.OK -> touch.value ?: "-"
-    else -> shortReason(touch.status, touch.reason, unavailable = "not available")
+private fun touchText(touch: Field?): UiText = when {
+    touch == null -> text(R.string.reason_not_reported)
+    touch.status == Status.OK -> (touch.value ?: "-").raw()
+    else -> shortReason(touch.status, touch.reason, unavailable = R.string.reason_not_available)
 }
 
 private fun missingValues(t: CarTelemetry): List<MissingValue> {
     val energy = if (t.batteryFraction.ok || !t.fuelFraction.ok) t.batteryFraction else t.fuelFraction
     val port = if (t.chargePortOpen.ok) t.chargePortOpen else t.chargePortConnected
     val readings = listOf(
-        "Car model" to t.make, "Heading" to t.headingDegrees, "Speed" to t.speedMetersPerSecond,
-        "Energy level" to energy, "Range" to t.rangeMeters, "EV charge port" to port, "G-force" to t.gForceX,
+        R.string.missing_car_model to t.make, R.string.row_heading to t.headingDegrees, R.string.row_speed to t.speedMetersPerSecond,
+        R.string.missing_energy_level to energy, R.string.row_range to t.rangeMeters, R.string.missing_ev_charge_port to port,
+        R.string.row_g_force to t.gForceX,
     )
     return readings.filterNot { it.second.ok }.map { (label, reading) ->
-        MissingValue(label, shortReason(reading), statusStyle(reading.status, reading.reason))
+        MissingValue(text(label), shortReason(reading), statusStyle(reading.status, reading.reason))
     }
 }
 
 private fun shortReason(reading: Reading<*>) = shortReason(reading.status, reading.reason)
 
 /** Few-word reason: the full texts live in the group pages. */
-internal fun shortReason(status: Status, reason: String?, unavailable: String = "not reported"): String = when (status) {
-    Status.OK -> "OK"
-    Status.PERMISSION_MISSING -> "permission missing"
-    Status.NOT_SUPPORTED_BY_HOST -> "not supported by host"
-    Status.UNAVAILABLE -> if (reason == NO_CAR_SESSION) "no car session" else unavailable
-}
+internal fun shortReason(status: Status, reason: String?, @StringRes unavailable: Int = R.string.reason_not_reported): UiText = text(
+    when (status) {
+        Status.OK -> R.string.reason_ok
+        Status.PERMISSION_MISSING -> R.string.reason_permission_missing
+        Status.NOT_SUPPORTED_BY_HOST -> R.string.reason_not_supported
+        Status.UNAVAILABLE -> if (reason == NO_CAR_SESSION) R.string.reason_no_session else unavailable
+    },
+)

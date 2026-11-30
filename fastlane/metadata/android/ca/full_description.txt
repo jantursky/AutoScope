@@ -1,0 +1,7 @@
+AutoScope s'executa a la pantalla del cotxe mitjançant Android Auto i mostra què informen el host, la pantalla, la capa tàctil i el maquinari del cotxe. L'aplicació del telèfon mostra el mateix informe en directe, amb una targeta de veredicte, un cotxe vist des de dalt, la cronologia de la connexió i la qualitat del Wi-Fi, i el desa com a JSON i text.
+
+És una eina per a desenvolupadors d'ús personal. Tot es queda al dispositiu: no hi ha permís de xarxa ni analítica.
+
+Banda del cotxe: Resum, Pantalla, Maquinari i Més (prova tàctil, tauler visual, sensors, xarxa, permisos, registre). Necessita el mode de desenvolupador a Android Auto i «Fonts desconegudes» activades.
+
+La interfície del telèfon està disponible en més de 30 idiomes. Els informes i les pantalles del cotxe es mantenen en anglès.

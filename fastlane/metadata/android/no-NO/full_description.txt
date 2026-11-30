@@ -1,0 +1,7 @@
+AutoScope kjører på bilens skjerm via Android Auto og viser hva verten, skjermen, berøringslaget og bilens maskinvare rapporterer. Telefonappen viser den samme live-rapporten, med et resultatkort, en bil sett ovenfra, en tilkoblingstidslinje og Wi-Fi-kvalitet, og lagrer den som JSON og tekst.
+
+Det er et utviklerverktøy til personlig bruk. Alt blir på enheten: det finnes ingen nettverkstillatelse og ingen analyse.
+
+Bilsiden: Oversikt, Skjerm, Maskinvare og Mer (berøringstest, visuelt instrumentbord, sensorer, nettverk, tillatelser, logg). Krever utviklermodus i Android Auto og at "Ukjente kilder" er slått på.
+
+Telefonens brukergrensesnitt finnes på mer enn 30 språk. Rapporter og bilens skjermer forblir på engelsk.

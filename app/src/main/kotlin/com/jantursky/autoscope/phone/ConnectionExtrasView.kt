@@ -34,10 +34,10 @@ internal class ConnectionExtrasView(context: Context) : LinearLayout(context) {
         val none = timeline.rows.isEmpty()
         bar.visibility = if (none) GONE else VISIBLE
         empty.visibility = if (none) VISIBLE else GONE
-        bar.bind(timeline.segments, describeTimeline(timeline))
+        bar.bind(timeline.segments, describeTimeline(timeline).resolve(context))
         rows.bind(timeline.rows.mapIndexed { index, row ->
             // Newest first, so the position from the top is a stable key until a new event arrives.
-            RowModel("$index", row.time, row.state, row.duration, StatusStyle.NONE)
+            RowModel("$index", row.time.raw(), row.state, row.duration, StatusStyle.NONE)
         })
         wifi.bind(quality)
     }

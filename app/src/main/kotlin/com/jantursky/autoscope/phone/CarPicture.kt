@@ -1,9 +1,10 @@
 package com.jantursky.autoscope.phone
 
+import androidx.annotation.StringRes
 import com.jantursky.autoscope.CarTelemetry
+import com.jantursky.autoscope.R
 import com.jantursky.autoscope.Reading
 import com.jantursky.autoscope.core.Snapshot
-import java.util.Locale
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 
@@ -11,7 +12,7 @@ import kotlin.math.roundToInt
 
 enum class LinkKind { PROJECTION, NATIVE, NONE }
 
-enum class EnergyKind(val label: String) { BATTERY("Battery"), FUEL("Fuel") }
+enum class EnergyKind(@StringRes val label: Int) { BATTERY(R.string.energy_battery), FUEL(R.string.energy_fuel) }
 
 data class Energy(val kind: EnergyKind, val fraction: Float) {
     val percent: Int get() = (fraction * 100).roundToInt()
@@ -24,8 +25,8 @@ enum class ChargePort { UNKNOWN, CLOSED, OPEN, CONNECTED }
 data class GForce(val x: Float, val y: Float)
 
 data class CarPicture(
-    val title: String,
-    val subtitle: String?,
+    val title: UiText,
+    val subtitle: UiText?,
     val headingDegrees: Float?,
     val link: LinkKind,
     val energy: Energy?,
@@ -36,16 +37,10 @@ data class CarPicture(
     val rows: List<RowModel>,
 )
 
-private const val NO_SESSION_HINT = "Connect to Android Auto to see live car data"
-private const val UNNAMED_CAR = "Car model not reported"
 private const val MS_TO_KMH = 3.6f
 private val COMPASS = listOf("N", "NE", "E", "SE", "S", "SW", "W", "NW")
 
-fun linkKind(snapshot: Snapshot): LinkKind = when (connectionPill(snapshot).text) {
-    "Projection" -> LinkKind.PROJECTION
-    "Native" -> LinkKind.NATIVE
-    else -> LinkKind.NONE
-}
+fun linkKind(snapshot: Snapshot): LinkKind = connectionPill(snapshot).link
 
 /** Smallest signed turn in degrees (-180..180) that takes [from] to [to]. */
 fun shortestTurn(from: Float, to: Float): Float = ((to - from + 180f) % 360f + 360f) % 360f - 180f
@@ -67,11 +62,11 @@ fun carPicture(telemetry: CarTelemetry, snapshot: Snapshot): CarPicture {
     val heading = t.headingDegrees.valueIfOk()
     return CarPicture(
         title = when {
-            noSession -> NO_CAR_SESSION
-            name.isEmpty() -> UNNAMED_CAR
-            else -> name
+            noSession -> text(R.string.car_no_session)
+            name.isEmpty() -> text(R.string.car_unnamed)
+            else -> name.raw()
         },
-        subtitle = NO_SESSION_HINT.takeIf { noSession },
+        subtitle = text(R.string.car_no_session_hint).takeIf { noSession },
         headingDegrees = heading,
         link = linkKind(snapshot),
         energy = energy,
@@ -80,16 +75,16 @@ fun carPicture(telemetry: CarTelemetry, snapshot: Snapshot): CarPicture {
         speedKmh = speedKmh,
         gForce = g,
         rows = listOf(
-            row("Make", t.make, t.make.valueIfOk()),
-            row("Model", t.model, t.model.valueIfOk()),
-            row("Year", t.year, t.year.valueIfOk()?.toString()),
-            row("Heading", t.headingDegrees, heading?.let(::headingText)),
-            row("Speed", t.speedMetersPerSecond, speedKmh?.let { "$it km/h" }),
-            row("Energy", if (t.batteryFraction.ok || !t.fuelFraction.ok) t.batteryFraction else t.fuelFraction,
-                energy?.let { "${it.kind.label} ${it.percent}%" }),
-            row("Range", t.rangeMeters, rangeKm?.let { "$it km" }),
-            row("Charge port", if (t.chargePortOpen.ok) t.chargePortOpen else t.chargePortConnected, chargePortText(port, t)),
-            row("G-force", if (t.gForceX.ok) t.gForceY else t.gForceX, gForceText(t)),
+            row("make", R.string.row_make, t.make, t.make.valueIfOk()?.raw()),
+            row("model", R.string.row_model, t.model, t.model.valueIfOk()?.raw()),
+            row("year", R.string.row_year, t.year, t.year.valueIfOk()?.toString()?.raw()),
+            row("heading", R.string.row_heading, t.headingDegrees, heading?.let(::headingText)),
+            row("speed", R.string.row_speed, t.speedMetersPerSecond, speedKmh?.let { text(R.string.value_kmh, it) }),
+            row("energy", R.string.row_energy, if (t.batteryFraction.ok || !t.fuelFraction.ok) t.batteryFraction else t.fuelFraction,
+                energy?.let { text(R.string.value_energy, text(it.kind.label), it.percent) }),
+            row("range", R.string.row_range, t.rangeMeters, rangeKm?.let { text(R.string.value_km, it) }),
+            row("charge_port", R.string.row_charge_port, if (t.chargePortOpen.ok) t.chargePortOpen else t.chargePortConnected, chargePortText(port, t)),
+            row("g_force", R.string.row_g_force, if (t.gForceX.ok) t.gForceY else t.gForceX, gForceText(t)),
         ),
     )
 }
@@ -108,11 +103,11 @@ private fun chargePort(t: CarTelemetry): ChargePort = when {
     else -> ChargePort.UNKNOWN
 }
 
-private fun chargePortText(port: ChargePort, t: CarTelemetry): String? = when (port) {
+private fun chargePortText(port: ChargePort, t: CarTelemetry): UiText? = when (port) {
     ChargePort.UNKNOWN -> null
-    ChargePort.CONNECTED -> "Connected"
-    ChargePort.OPEN -> "Open"
-    ChargePort.CLOSED -> if (t.chargePortOpen.ok) "Closed" else "Not connected"
+    ChargePort.CONNECTED -> text(R.string.port_connected)
+    ChargePort.OPEN -> text(R.string.port_open)
+    ChargePort.CLOSED -> text(if (t.chargePortOpen.ok) R.string.port_closed else R.string.port_not_connected)
 }
 
 private fun gForce(t: CarTelemetry): GForce? {
@@ -122,22 +117,22 @@ private fun gForce(t: CarTelemetry): GForce? {
     return if (strength > 1f) GForce(x / strength, y / strength) else GForce(x, y)
 }
 
-private fun gForceText(t: CarTelemetry): String? {
+private fun gForceText(t: CarTelemetry): UiText? {
     val x = t.gForceX.valueIfOk() ?: return null
     val y = t.gForceY.valueIfOk() ?: return null
-    return String.format(Locale.ROOT, "x %.2f, y %.2f g", x, y)
+    return text(R.string.value_g_force, x, y)
 }
 
-private fun headingText(degrees: Float): String {
+private fun headingText(degrees: Float): UiText {
     val normalized = Math.floorMod(degrees.roundToInt(), 360)
-    return "$normalized° ${COMPASS[((normalized + 22) / 45) % 8]}"
+    return text(R.string.value_heading, normalized, COMPASS[((normalized + 22) / 45) % 8])
 }
 
 /** [text] non-null means the reading is usable; otherwise the row shows why it is missing. */
-private fun row(label: String, source: Reading<*>, text: String?) = RowModel(
-    key = label,
-    label = label,
-    value = text ?: "-",
-    reason = source.reason.takeIf { text == null },
-    style = if (text == null) statusStyle(source.status, source.reason) else StatusStyle.NONE,
+private fun row(key: String, @StringRes label: Int, source: Reading<*>, value: UiText?) = RowModel(
+    key = key,
+    label = text(label),
+    value = value ?: "-".raw(),
+    reason = source.reason.takeIf { value == null }?.raw(),
+    style = if (value == null) statusStyle(source.status, source.reason) else StatusStyle.NONE,
 )

@@ -32,9 +32,11 @@ internal class WifiChipView(context: Context, withNote: Boolean) : LinearLayout(
     }
 
     fun bind(quality: WifiQuality) {
-        chip.setTextIfChanged(quality.text)
+        val chipText = quality.text.resolve(context)
+        val hintText = quality.hint.resolve(context)
+        chip.setTextIfChanged(chipText)
         chip.applyTone(quality.tone)
-        hint.setTextIfChanged(quality.hint)
-        contentDescription = "${context.getString(R.string.wifi_title)}, ${quality.text}, ${quality.hint}"
+        hint.setTextIfChanged(hintText)
+        contentDescription = "${context.getString(R.string.wifi_title)}, $chipText, $hintText"
     }
 }

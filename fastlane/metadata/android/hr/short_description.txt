@@ -1,0 +1,1 @@
+Dijagnostika za Android Auto: host, zaslon, dodir, podaci automobila

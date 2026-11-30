@@ -34,10 +34,12 @@ internal class VerdictCardView(context: Context) : LinearLayout(context) {
     }
 
     fun bind(verdict: CarVerdict, quality: WifiQuality) {
-        header.contentDescription = "${verdict.word}, ${verdict.summary}"
-        word.setTextIfChanged(verdict.word)
+        val wordText = verdict.word.resolve(context)
+        val summaryText = verdict.summary.resolve(context)
+        header.contentDescription = "$wordText, $summaryText"
+        word.setTextIfChanged(wordText)
         word.applyTone(verdict.tone)
-        summary.setTextIfChanged(verdict.summary)
+        summary.setTextIfChanged(summaryText)
         rows.bind(verdictRows(verdict))
         wifi.bind(quality)
     }

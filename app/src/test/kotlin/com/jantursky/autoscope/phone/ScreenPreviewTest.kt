@@ -1,5 +1,6 @@
 package com.jantursky.autoscope.phone
 
+import com.jantursky.autoscope.R
 import com.jantursky.autoscope.car.Area
 import com.jantursky.autoscope.car.ScreenSource
 import com.jantursky.autoscope.core.Field
@@ -51,13 +52,13 @@ class ScreenPreviewTest {
 
     @Test fun noCarSessionIsDimmedWithThatReason() {
         val fields = arrayOf(Field.unavailable("Width", "s", NO_CAR_SESSION), Field.unavailable("Height", "s", NO_CAR_SESSION))
-        assertEquals(ScreenPreview.Empty(NO_CAR_SESSION), screenPreview(snapshot(*fields)))
-        assertEquals(ScreenPreview.Empty(NO_CAR_SESSION), screenPreview(Snapshot.EMPTY))
+        assertEquals(ScreenPreview.Empty(text(R.string.car_no_session)), screenPreview(snapshot(*fields)))
+        assertEquals(ScreenPreview.Empty(text(R.string.car_no_session)), screenPreview(Snapshot.EMPTY))
     }
 
     @Test fun unparsableValuesDegradeToNoPreview() {
         val garbage = screenPreview(snapshot(Field.ok("Width", "wide", "s"), Field.ok("Height", "720 px", "s")))
-        assertEquals(ScreenPreview.Empty("No preview available"), garbage)
+        assertEquals(ScreenPreview.Empty(text(R.string.preview_unavailable)), garbage)
         assertTrue(screenPreview(snapshot(Field.ok("Width", "0 px", "s"), Field.ok("Height", "720 px", "s"))) is ScreenPreview.Empty)
     }
 
