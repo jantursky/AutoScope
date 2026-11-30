@@ -11,8 +11,8 @@ android {
         applicationId = "com.jantursky.autoscope"
         minSdk = 28
         targetSdk = 37
-        versionCode = 9
-        versionName = "1.5.0"
+        versionCode = 10
+        versionName = "1.6.0"
     }
 
     // Release signing comes from the environment, so a plain checkout (and F-Droid, which signs

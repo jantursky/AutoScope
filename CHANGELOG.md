@@ -4,6 +4,14 @@ All notable changes to AutoScope. Format follows [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-11-30
+
+### Changed
+- Releases are gated: the release workflow runs the unit tests, lint and the coverage gate, and checks that the store changelog exists and fits 500 characters, before it builds or signs anything.
+- Each GitHub release now carries a SHA-256 checksum file, and its notes show the signing certificate digest.
+- GitHub Actions are pinned to commit SHAs, and Dependabot watches Gradle and Actions weekly.
+- F-Droid metadata lists the builds up to 1.5.0, and CI fails when it falls behind the app version.
+
 ## [1.5.0] - 2026-11-30
 
 ### Added

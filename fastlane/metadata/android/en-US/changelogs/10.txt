@@ -1,0 +1,1 @@
+Release checks and supply chain: tests, lint and coverage gate every release, checksum and certificate digest published with each APK, pinned build actions. No change to the app itself.
