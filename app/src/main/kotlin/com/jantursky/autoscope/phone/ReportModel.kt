@@ -65,3 +65,15 @@ private fun Field.toRow(index: Int) = RowModel(
     reason = reason.takeIf { status != Status.OK },
     style = statusStyle(this),
 )
+
+/**
+ * One sentence for screen readers: label, value and, for a row with a problem, the status word and reason.
+ * [statusWord] is the localized word for the row's [StatusStyle]; null for rows that need none.
+ */
+fun describeRow(row: RowModel, statusWord: String?): String {
+    val calm = row.style == StatusStyle.CALM
+    val value = if (calm) row.reason ?: row.value else row.value
+    val status = statusWord?.takeIf { row.style != StatusStyle.NONE && !calm }
+    val reason = row.reason?.takeIf { !calm }
+    return listOfNotNull(row.label, value, status, reason).joinToString(", ")
+}

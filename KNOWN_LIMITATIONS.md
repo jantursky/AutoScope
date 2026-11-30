@@ -50,7 +50,7 @@ What that Mazda reports: make, year, a hashed model and the screen size; display
 ## Phone app
 
 - Copy report, Delete and Delete all are covered by unit tests but were not run on a device.
-- The update time in the header can clip on screens narrower than about 360 dp.
+- Accessibility: the phone app has TalkBack labels, 48 dp touch targets, a header that wraps at 320 dp and font scale 1.3, and no tab animation when system animations are off. These were checked by unit tests and layout reasoning, not yet with TalkBack on a device. The car screens are drawn by the host.
 - Report file names cut the reason after 32 characters.
 
 ## Distribution

@@ -68,6 +68,8 @@ internal class ReportsPageView(
         addView(titles, LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         addView(
             pillButton(R.string.share, R.drawable.ic_share) { onShare(report) }.apply {
+                // The row already shares on tap and deletes on long press; one stop per report for screen readers.
+                importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
                 // A clickable child would swallow the long press that belongs to the row.
                 setOnLongClickListener { onDelete(report); true }
             },
@@ -75,12 +77,16 @@ internal class ReportsPageView(
         )
         tappable(R.drawable.tab_ripple) { onShare(report) }
         setOnLongClickListener { onDelete(report); true }
+        contentDescription = listOf(text.title, text.whenText).filter { it.isNotEmpty() }.joinToString(", ")
+        isScreenReaderFocusable = true
         // After tappable(): setting a background resets the padding to the drawable's own.
         setPadding(context.dp(16), 0, context.dp(8), 0)
     }
 
     private fun pillButton(label: Int, icon: Int?, onClick: () -> Unit): TextView = TextView(context).apply {
         setText(label)
+        minWidth = context.dp(48)
+        minHeight = context.dp(48)
         textSize = 13f
         typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         setTextColor(context.color(R.color.accent))

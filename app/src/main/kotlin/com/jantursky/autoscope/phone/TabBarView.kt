@@ -1,5 +1,6 @@
 package com.jantursky.autoscope.phone
 
+import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Typeface
 import android.view.Gravity
@@ -54,7 +55,7 @@ internal class TabBarView(context: Context, private val onSelect: (TabId) -> Uni
         orientation = VERTICAL
         setBackgroundColor(context.color(R.color.background))
         indicator.pivotX = 0f
-        addView(scroll, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, context.dp(40)))
+        addView(scroll, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, context.dp(48)))
         addView(context.divider())
         // A badge or a weight change resizes tabs without the selection changing; keep the underline on its tab.
         tabRow.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> selectedView?.let { placeIndicator(it, animate = false) } }
@@ -66,13 +67,13 @@ internal class TabBarView(context: Context, private val onSelect: (TabId) -> Uni
             shown = ids
             tabRow.removeAllViews()
             views = tabs.mapIndexed { index, tab ->
-                TabView(context, tab.title, index) { onSelect(tab.id) }.also(tabRow::addView)
+                TabView(context, tab, index) { onSelect(tab.id) }.also(tabRow::addView)
             }
             selectedView = null
         }
         tabs.forEachIndexed { index, tab ->
             val view = views[index]
-            view.update(tab.badge, tab.id == selected)
+            view.update(tab, tab.id == selected)
             if (view.isSelected && view !== selectedView) {
                 val first = selectedView == null
                 selectedView = view
@@ -90,7 +91,8 @@ internal class TabBarView(context: Context, private val onSelect: (TabId) -> Uni
         indicatorWidth = tab.width
         val scaleX = tab.width / context.dp(INDICATOR_BASE_DP).toFloat()
         indicator.animate().cancel()
-        if (animate) {
+        // "Remove animations" (animator scale 0) moves the underline without sliding it.
+        if (animate && ValueAnimator.areAnimatorsEnabled()) {
             indicator.animate().translationX(tab.left.toFloat()).scaleX(scaleX).setDuration(SLIDE_MS).start()
         } else {
             indicator.translationX = tab.left.toFloat()
@@ -101,11 +103,11 @@ internal class TabBarView(context: Context, private val onSelect: (TabId) -> Uni
     /** Text tab: label in the primary colour and medium weight when selected, then a small warning count. */
     private class TabView(
         context: Context,
-        private val name: String,
+        private val model: TabModel,
         private val position: Int,
         onClick: () -> Unit,
     ) : LinearLayout(context) {
-        private val title = context.label(14f, R.color.text_secondary).apply { text = name }
+        private val title = context.label(14f, R.color.text_secondary).apply { text = model.title }
         private val badge = context.label(11f, R.color.status_warning, bold = true).apply { visibility = View.GONE }
 
         init {
@@ -128,13 +130,14 @@ internal class TabBarView(context: Context, private val onSelect: (TabId) -> Uni
             }
         }
 
-        fun update(problems: Int, selected: Boolean) {
+        fun update(tab: TabModel, selected: Boolean) {
+            val problems = tab.badge
             isSelected = selected
             title.setTextColor(context.color(if (selected) R.color.text_primary else R.color.text_secondary))
             title.typeface = if (selected) Typeface.create(Typeface.DEFAULT, MEDIUM_WEIGHT, false) else Typeface.DEFAULT
             badge.visibility = if (problems > 0) View.VISIBLE else View.GONE
             badge.setTextIfChanged(problems.toString())
-            contentDescription = if (problems > 0) context.getString(R.string.tab_problems, name, problems) else name
+            contentDescription = describeTab(tab) { title, count -> context.getString(R.string.tab_problems, title, count) }
         }
     }
 

@@ -38,6 +38,8 @@ internal class RowView(context: Context) : LinearLayout(context) {
 
     init {
         orientation = HORIZONTAL
+        // One spoken sentence per row, with the status in words, instead of three loose texts.
+        isScreenReaderFocusable = true
         // 12dp above and below one 20dp line gives a 44dp row with the text centered.
         setPadding(context.dp(16), context.dp(12), context.dp(16), context.dp(12))
         addView(label, LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, LABEL_WEIGHT).apply { marginEnd = context.dp(8) })
@@ -60,6 +62,14 @@ internal class RowView(context: Context) : LinearLayout(context) {
         reason.visibility = if (shownReason == null) View.GONE else View.VISIBLE
         reason.setTextIfChanged(shownReason.orEmpty())
         reason.setTextColor(context.color(statusColor(row.style) ?: R.color.text_tertiary))
+        contentDescription = describeRow(row, statusWord(row.style))
+    }
+
+    private fun statusWord(style: StatusStyle): String? = when (style) {
+        StatusStyle.WARNING -> context.getString(R.string.status_word_warning)
+        StatusStyle.MUTED -> context.getString(R.string.status_word_muted)
+        StatusStyle.INFO -> context.getString(R.string.status_word_info)
+        StatusStyle.NONE, StatusStyle.CALM -> null
     }
 
     private fun statusColor(style: StatusStyle): Int? = when (style) {

@@ -53,3 +53,10 @@ fun formatSpan(millis: Long): String {
         else -> "${minutes / 60} h ${"%02d".format(minutes % 60)} min"
     }
 }
+
+/** One sentence for screen readers: how many changes and the latest state; the list below the bar has the rest. */
+fun describeTimeline(timeline: ConnectionTimeline): String {
+    val latest = timeline.rows.firstOrNull() ?: return "No connection changes yet"
+    val count = timeline.rows.size
+    return "$count connection ${if (count == 1) "change" else "changes"}, latest ${latest.state} since ${latest.time}"
+}

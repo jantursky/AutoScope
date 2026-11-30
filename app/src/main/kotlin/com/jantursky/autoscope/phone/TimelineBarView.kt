@@ -18,7 +18,8 @@ internal class TimelineBarView(context: Context) : View(context) {
     private val connected = context.color(R.color.car_link_projection)
     private val idle = context.color(R.color.car_body)
 
-    fun bind(next: List<BarSegment>) {
+    fun bind(next: List<BarSegment>, description: String) {
+        contentDescription = description
         if (next == segments) return
         segments = next
         invalidate()

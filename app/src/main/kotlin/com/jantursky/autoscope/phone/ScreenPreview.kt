@@ -63,3 +63,18 @@ private fun fractions(text: String, width: Int, height: Int): Fractions? {
     )
     return area.takeIf { it.right > it.left && it.bottom > it.top }
 }
+
+/** One sentence for screen readers that sums up what the drawing shows. */
+fun describePreview(preview: ScreenPreview): String = when (preview) {
+    is ScreenPreview.Empty -> preview.text
+    is ScreenPreview.Ready -> buildList {
+        add(preview.pxText)
+        preview.dpText?.let(::add)
+        preview.dpiText?.let(::add)
+        preview.visible?.let { add("visible area ${it.widthPercent()} by ${it.heightPercent()} of the display") }
+        preview.stable?.let { add("stable area ${it.widthPercent()} by ${it.heightPercent()} of the display") }
+    }.joinToString(", ")
+}
+
+private fun Fractions.widthPercent() = "${Math.round((right - left) * 100)}% wide"
+private fun Fractions.heightPercent() = "${Math.round((bottom - top) * 100)}% high"

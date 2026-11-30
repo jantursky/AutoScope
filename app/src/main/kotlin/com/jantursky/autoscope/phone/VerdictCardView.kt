@@ -10,6 +10,7 @@ import com.jantursky.autoscope.R
 internal class VerdictCardView(context: Context) : LinearLayout(context) {
     private val word = context.label(13f, R.color.text_primary, bold = true).apply { maxLines = 1 }
     private val summary = context.label(13f, R.color.text_secondary)
+    private val header = LinearLayout(context).apply { isScreenReaderFocusable = true }
     private val rows = RowListView(context)
     private val wifi = WifiChipView(context, withNote = false)
 
@@ -20,7 +21,7 @@ internal class VerdictCardView(context: Context) : LinearLayout(context) {
         layoutParams = LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
             .apply { bottomMargin = context.dp(8) }
         addView(
-            LinearLayout(context).apply {
+            header.apply {
                 gravity = Gravity.CENTER_VERTICAL
                 setPadding(context.dp(16), context.dp(12), context.dp(16), context.dp(12))
                 addView(word, LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
@@ -33,6 +34,7 @@ internal class VerdictCardView(context: Context) : LinearLayout(context) {
     }
 
     fun bind(verdict: CarVerdict, quality: WifiQuality) {
+        header.contentDescription = "${verdict.word}, ${verdict.summary}"
         word.setTextIfChanged(verdict.word)
         word.applyTone(verdict.tone)
         summary.setTextIfChanged(verdict.summary)

@@ -4,6 +4,16 @@ All notable changes to AutoScope. Format follows [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-11-30
+
+### Added
+- TalkBack labels for the tab bar, rows, verdict card, connection pill, Wi-Fi chip, car display drawing, connection timeline and report rows. Problem status is read as words, not only shown in colour.
+
+### Changed
+- Tabs and report buttons are at least 48 dp tall.
+- The update time in the header wraps instead of clipping on 320 dp screens and at font scale 1.3.
+- The tab underline no longer slides when system animations are off.
+
 ## [1.2.0] - 2026-11-25
 
 ### Added

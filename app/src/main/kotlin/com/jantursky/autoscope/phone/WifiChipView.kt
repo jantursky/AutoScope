@@ -14,6 +14,7 @@ internal class WifiChipView(context: Context, withNote: Boolean) : LinearLayout(
 
     init {
         orientation = VERTICAL
+        isScreenReaderFocusable = true
         setPadding(context.dp(16), context.dp(12), context.dp(16), context.dp(12))
         val top = LinearLayout(context).apply {
             gravity = Gravity.CENTER_VERTICAL
@@ -34,5 +35,6 @@ internal class WifiChipView(context: Context, withNote: Boolean) : LinearLayout(
         chip.setTextIfChanged(quality.text)
         chip.applyTone(quality.tone)
         hint.setTextIfChanged(quality.hint)
+        contentDescription = "${context.getString(R.string.wifi_title)}, ${quality.text}, ${quality.hint}"
     }
 }

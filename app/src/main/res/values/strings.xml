@@ -57,4 +57,9 @@
     <string name="screen_preview_title">Car display</string>
     <string name="visible_area">Visible area</string>
     <string name="stable_area">Stable area</string>
+    <string name="status_word_warning">Permission missing</string>
+    <string name="status_word_muted">Unavailable</string>
+    <string name="status_word_info">Not supported by host</string>
+    <string name="connection_status">Connection: %1$s</string>
+    <string name="updated_at">Updated %1$s</string>
 </resources>

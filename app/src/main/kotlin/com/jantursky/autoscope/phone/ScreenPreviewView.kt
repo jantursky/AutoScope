@@ -31,9 +31,14 @@ private class ScreenDrawingView(context: Context) : View(context) {
     private val rect = RectF()
     private val arrow = Path()
 
+    init {
+        contentDescription = "${context.getString(R.string.screen_preview_title)}, ${describePreview(preview)}"
+    }
+
     fun bind(next: ScreenPreview) {
         if (next == preview) return
         preview = next
+        contentDescription = "${context.getString(R.string.screen_preview_title)}, ${describePreview(next)}"
         invalidate()
     }
 

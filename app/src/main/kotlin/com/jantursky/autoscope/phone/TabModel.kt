@@ -40,3 +40,7 @@ fun tabModels(groups: List<GroupModel>): List<TabModel> =
 
 /** The tab stored under [key], or the first one when it is unknown or its group has gone away. */
 fun resolveTab(tabs: List<TabModel>, key: String?): TabModel = tabs.firstOrNull { it.id.key == key } ?: tabs.first()
+
+/** What a screen reader reads for a tab; [withProblems] formats the title and the count. Selection is exposed separately. */
+fun describeTab(tab: TabModel, withProblems: (String, Int) -> String): String =
+    if (tab.badge > 0) withProblems(tab.title, tab.badge) else tab.title

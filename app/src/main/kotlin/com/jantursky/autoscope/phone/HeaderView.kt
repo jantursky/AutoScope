@@ -20,7 +20,8 @@ internal class HeaderView(
         maxLines = 1
     }
     private val updated = context.label(12f, R.color.text_tertiary).apply {
-        maxLines = 1
+        // Two lines before clipping, so large fonts and 320 dp screens keep the whole time.
+        maxLines = 2
         ellipsize = TextUtils.TruncateAt.END
         fontFeatureSettings = "tnum"
     }
@@ -49,7 +50,9 @@ internal class HeaderView(
 
     fun bind(state: ConnectionPill, updatedAt: String) {
         pill.setTextIfChanged(state.text)
+        pill.contentDescription = context.getString(R.string.connection_status, state.text)
         updated.setTextIfChanged(updatedAt)
+        updated.contentDescription = if (updatedAt.isEmpty()) null else context.getString(R.string.updated_at, updatedAt)
         val connected = state.kind == PillKind.CONNECTED
         pill.setBackgroundResource(if (connected) R.drawable.pill_connected else R.drawable.pill_disconnected)
         pill.setTextColor(context.color(if (connected) R.color.pill_connected_text else R.color.pill_disconnected_text))
