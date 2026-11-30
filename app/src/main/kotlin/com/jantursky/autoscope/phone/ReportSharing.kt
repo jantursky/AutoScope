@@ -24,3 +24,10 @@ internal fun shareIntent(context: Context, report: SavedReport, chooserTitle: St
     }
     return Intent.createChooser(send, chooserTitle)
 }
+
+/** Share intent for a comparison: plain text, with both report names as the subject. */
+internal fun shareTextIntent(subject: String, text: String, chooserTitle: String): Intent =
+    Intent.createChooser(
+        Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, subject).putExtra(Intent.EXTRA_TEXT, text),
+        chooserTitle,
+    )

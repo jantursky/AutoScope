@@ -4,6 +4,12 @@ All notable changes to AutoScope. Format follows [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-11-30
+
+### Added
+- Compare any two saved reports on the Reports tab: added, removed and changed fields with the older report as baseline, and share the comparison as text.
+- Short notes (up to 60 characters) on saved reports, such as the car and connection type. A long press on a report opens Edit note and Delete.
+
 ## [1.3.0] - 2026-11-30
 
 ### Added

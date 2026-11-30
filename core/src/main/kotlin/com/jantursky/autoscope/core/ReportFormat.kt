@@ -40,7 +40,7 @@ object ReportFormat {
         append("}}")
     }
 
-    private fun quote(s: String): String = buildString(s.length + 2) {
+    internal fun quote(s: String): String = buildString(s.length + 2) {
         append('"')
         for (c in s) {
             when {
@@ -54,5 +54,30 @@ object ReportFormat {
             }
         }
         append('"')
+    }
+
+    /** Reverses [quote] for the body of a JSON string (without the surrounding quotes). */
+    internal fun unquote(s: String): String = buildString(s.length) {
+        var i = 0
+        while (i < s.length) {
+            val c = s[i]
+            if (c != '\\' || i + 1 >= s.length) {
+                append(c)
+                i++
+                continue
+            }
+            when (val e = s[i + 1]) {
+                'n' -> append('\n')
+                'r' -> append('\r')
+                't' -> append('\t')
+                'u' -> {
+                    val code = s.substring(i + 2, minOf(i + 6, s.length)).toIntOrNull(16)
+                    if (code != null) append(code.toChar()) else append("\\u")
+                    i += if (code != null) 4 else 0
+                }
+                else -> append(e)
+            }
+            i += 2
+        }
     }
 }

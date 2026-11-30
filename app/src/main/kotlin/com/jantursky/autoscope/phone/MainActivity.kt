@@ -18,6 +18,7 @@ import com.jantursky.autoscope.R
 import com.jantursky.autoscope.Settings
 import com.jantursky.autoscope.container
 import com.jantursky.autoscope.core.Group
+import com.jantursky.autoscope.core.NOTE_MAX_LENGTH
 import com.jantursky.autoscope.core.SavedReport
 import com.jantursky.autoscope.core.ReportFormat
 import com.jantursky.autoscope.core.Snapshot
@@ -145,7 +146,7 @@ class MainActivity : Activity() {
             addView(heading(R.string.changes_title))
             addView(changesHolder)
         }
-        reportsPage = ReportsPageView(this, ::shareReport, ::confirmDeleteReport, ::confirmDeleteAll)
+        reportsPage = ReportsPageView(this, ::shareReport, ::showReportMenu, ::confirmDeleteAll, ::shareComparison)
         helpPage = helpPage()
         val column = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -264,9 +265,44 @@ class MainActivity : Activity() {
     private fun shareReport(report: SavedReport) =
         startActivity(shareIntent(this, report, getString(R.string.share_chooser)))
 
+    private fun shareComparison(subject: String, text: String) =
+        startActivity(shareTextIntent(subject, text, getString(R.string.compare_share_chooser)))
+
+    /** Long press on a report: edit its note or delete it. */
+    private fun showReportMenu(report: SavedReport) {
+        android.app.AlertDialog.Builder(this)
+            .setItems(arrayOf(getString(R.string.menu_edit_note), getString(R.string.menu_delete_report))) { _, which ->
+                if (which == 0) editNote(report) else confirmDeleteReport(report)
+            }
+            .show()
+    }
+
+    private fun editNote(report: SavedReport) {
+        val input = android.widget.EditText(this).apply {
+            setText(report.note.orEmpty())
+            setHint(R.string.note_hint)
+            setSingleLine()
+            filters = arrayOf(android.text.InputFilter.LengthFilter(NOTE_MAX_LENGTH))
+            setSelection(text.length)
+        }
+        val holder = FrameLayout(this).apply {
+            setPadding(dp(24), dp(8), dp(24), 0)
+            addView(input)
+        }
+        android.app.AlertDialog.Builder(this)
+            .setTitle(R.string.note_title)
+            .setView(holder)
+            .setPositiveButton(R.string.note_save) { _, _ ->
+                container.reports.setNote(report, input.text.toString())
+                showSavedReports()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
     private fun confirmDeleteReport(report: SavedReport) {
-        val label = savedReportLabel(report.id, Instant.now(), ZoneId.systemDefault(), Locale.getDefault())
-        val name = listOf(label.title, label.whenText.substringBefore("  ·")).filter { it.isNotEmpty() }.joinToString(", ")
+        val label = savedReportLabel(report.id, Instant.now(), ZoneId.systemDefault(), Locale.getDefault(), report.note)
+        val name = listOf(label.note ?: label.title, label.whenText.substringBefore("  ·")).filter { it.isNotEmpty() }.joinToString(", ")
         confirmDelete(getString(R.string.delete_report_title), getString(R.string.delete_report_message, name)) {
             deleteReport(report)
             showSavedReports()

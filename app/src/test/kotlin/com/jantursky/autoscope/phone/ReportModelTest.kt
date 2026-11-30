@@ -119,3 +119,18 @@ class ReportModelTest {
         assertEquals("just now", relativeTime(now.plusSeconds(100), now))
     }
 }
+
+class SavedReportNoteLabelTest {
+    private val id = "autoscope-20260101-100000-000-phone-button"
+    private fun label(note: String?) = savedReportLabel(id, java.time.Instant.parse("2026-01-01T10:05:00Z"), java.time.ZoneId.of("UTC"), java.util.Locale.ENGLISH, note)
+
+    @Test fun noteIsCarriedAndNamesTheReport() {
+        assertEquals("Mazda CX-5, USB", label("Mazda CX-5, USB").note)
+        assertEquals("Mazda CX-5, USB (1 Jan, 10:00:00)", label("Mazda CX-5, USB").name)
+    }
+
+    @Test fun withoutNoteTheTitleNamesIt() {
+        assertEquals(null, label(null).note)
+        assertEquals("Phone button (1 Jan, 10:00:00)", label(null).name)
+    }
+}

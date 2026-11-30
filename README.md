@@ -64,7 +64,7 @@ The phone app shows the same live report in plain Views, with a light, dark or s
 - **Car**: a verdict card (Ready, Partly working, No car session), a top-down car that shows only values the car reported, a Wi-Fi quality chip, the connection timeline.
 - **One tab per group**: connection, host and library, screen (with a to-scale drawing of the display, its diagonals and, when reported, the visible and stable areas), template constraints, hardware, permissions, touch, performance, lifecycle, phone. A badge counts fields with a problem.
 - **Changes**: what differs from the last saved report.
-- **Reports**: saved reports. Tap to share, long press to delete, or delete all.
+- **Reports**: saved reports. Tap to share, long press to add a note (up to 60 characters, for example the car and connection) or delete, or delete all. Compare picks any two reports and shows what was added, removed or changed, with the older one as the baseline; the comparison can be shared as text.
 - **Help**: setup steps.
 
 ## Setup
@@ -107,7 +107,7 @@ If AutoScope does not show up in the launcher, check the launcher customisation 
 
 ## Reports
 
-"Mark this moment" in the car and Save in the phone menu write `autoscope-<time>-<reason>.json` and `.txt` to the app's files directory. A report is also saved on every connection state change. "Copy report" puts the text version on the clipboard. The Reports tab shares files with `ACTION_SEND_MULTIPLE` and deletes them.
+"Mark this moment" in the car and Save in the phone menu write `autoscope-<time>-<reason>.json` and `.txt` to the app's files directory. A report is also saved on every connection state change. "Copy report" puts the text version on the clipboard. A note is stored as an optional `note` key in the JSON only. The Reports tab shares files with `ACTION_SEND_MULTIPLE`, edits notes and deletes them.
 
 ## Fields
 

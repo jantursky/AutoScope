@@ -47,3 +47,51 @@ internal fun diffReports(older: String, newer: String): List<FieldChange> {
     val order = Group.entries.map { it.title }
     return changes.sortedBy { order.indexOf(it.group).let { i -> if (i < 0) order.size else i } }
 }
+
+/** Counts of each kind of difference between two reports. */
+internal data class DiffSummary(val added: Int, val removed: Int, val changed: Int) {
+    val total get() = added + removed + changed
+}
+
+internal fun summarise(changes: List<FieldChange>) = DiffSummary(
+    added = changes.count { it.old == null },
+    removed = changes.count { it.new == null },
+    changed = changes.count { it.old != null && it.new != null },
+)
+
+/** The older of two saved reports first: it is the baseline whatever order the user ticked them in. */
+internal fun <T> inTimeOrder(a: T, b: T, id: (T) -> String): Pair<T, T> {
+    fun key(item: T) = reportInstant(id(item))?.toEpochMilli() ?: Long.MIN_VALUE
+    val byTime = key(a).compareTo(key(b))
+    val older = if (byTime != 0) byTime < 0 else id(a) <= id(b)
+    return if (older) a to b else b to a
+}
+
+/** Plain text of a comparison for the share sheet: both names, the counts and every difference. */
+internal fun comparisonText(olderName: String, newerName: String, changes: List<FieldChange>): String = buildString {
+    appendLine("AutoScope comparison")
+    appendLine("Older: $olderName")
+    appendLine("Newer: $newerName")
+    if (changes.isEmpty()) {
+        appendLine()
+        append("Nothing differs.")
+        return@buildString
+    }
+    val summary = summarise(changes)
+    appendLine("${summary.added} added, ${summary.removed} removed, ${summary.changed} changed")
+    var group: String? = null
+    for (change in changes) {
+        if (change.group != group) {
+            group = change.group
+            appendLine()
+            appendLine("== ${change.group} ==")
+        }
+        appendLine(
+            when {
+                change.old == null -> "${change.label}: added ${change.new}"
+                change.new == null -> "${change.label}: removed (was ${change.old})"
+                else -> "${change.label}: ${change.old} -> ${change.new}"
+            },
+        )
+    }
+}.trimEnd()

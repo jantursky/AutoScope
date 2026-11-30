@@ -41,7 +41,7 @@
     <string name="delete">Delete</string>
     <string name="cancel">Cancel</string>
     <string name="delete_all">Delete all</string>
-    <string name="reports_hint">Long-press a report to delete it</string>
+    <string name="reports_hint">Tap to share, long-press for note and delete</string>
     <string name="delete_report_title">Delete this report?</string>
     <string name="delete_report_message">%1$s will be removed from this phone, including its JSON and text files.</string>
     <string name="delete_all_title">Delete all %1$d saved reports?</string>
@@ -62,4 +62,19 @@
     <string name="status_word_info">Not supported by host</string>
     <string name="connection_status">Connection: %1$s</string>
     <string name="updated_at">Updated %1$s</string>
+    <string name="compare">Compare</string>
+    <string name="compare_selected">%1$d of 2 selected</string>
+    <string name="compare_need_two_reports">Save two reports to compare them.</string>
+    <string name="compare_back">Back</string>
+    <string name="compare_vs">%1$s vs %2$s</string>
+    <string name="compare_summary">%1$d added, %2$d removed, %3$d changed</string>
+    <string name="compare_none">Nothing differs between these two reports.</string>
+    <string name="compare_share_chooser">Share comparison</string>
+    <string name="report_selected">selected</string>
+    <string name="report_not_selected">not selected</string>
+    <string name="menu_edit_note">Edit note</string>
+    <string name="menu_delete_report">Delete</string>
+    <string name="note_title">Note</string>
+    <string name="note_hint">Car, connection, driving</string>
+    <string name="note_save">Save</string>
 </resources>

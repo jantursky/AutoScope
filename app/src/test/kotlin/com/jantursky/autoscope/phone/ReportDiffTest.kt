@@ -57,3 +57,35 @@ class ReportDiffTest {
         assertTrue(parseReportText("AutoScope report\nCaptured: x\nReason: y\n").isEmpty())
     }
 }
+
+class ReportCompareTest {
+    private val added = FieldChange("Phone", "A", null, "1")
+    private val removed = FieldChange("Phone", "B", "2", null)
+    private val changed = FieldChange("Host and library", "C", "3", "4")
+
+    @Test fun summaryCountsEachKind() {
+        assertEquals(DiffSummary(1, 1, 1), summarise(listOf(added, removed, changed)))
+        assertEquals(3, summarise(listOf(added, removed, changed)).total)
+        assertEquals(DiffSummary(0, 0, 0), summarise(emptyList()))
+    }
+
+    @Test fun olderReportIsBaselineWhateverTheOrder() {
+        val old = "autoscope-20260101-100000-000-a"
+        val new = "autoscope-20260102-100000-000-b"
+        assertEquals(old to new, inTimeOrder(old, new) { it })
+        assertEquals(old to new, inTimeOrder(new, old) { it })
+    }
+
+    @Test fun textListsBothNamesCountsAndEveryDifference() {
+        val text = comparisonText("Car A", "Car B", listOf(changed, added, removed))
+        assertTrue(text.contains("Older: Car A") && text.contains("Newer: Car B"))
+        assertTrue(text.contains("1 added, 1 removed, 1 changed"))
+        assertTrue(text.contains("C: 3 -> 4"))
+        assertTrue(text.contains("A: added 1"))
+        assertTrue(text.contains("B: removed (was 2)"))
+    }
+
+    @Test fun identicalReportsSaySo() {
+        assertTrue(comparisonText("a", "b", emptyList()).endsWith("Nothing differs."))
+    }
+}
