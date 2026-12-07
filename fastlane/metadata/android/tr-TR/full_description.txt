@@ -2,6 +2,6 @@ AutoScope, Android Auto üzerinden araç ekranında çalışır ve ana bilgisaya
 
 Kişisel kullanım için bir geliştirici aracıdır. Her şey cihazda kalır: ağ izni yok ve analitik yok.
 
-Araç tarafı: Genel Bakış, Ekran, Donanım ve Daha Fazla (dokunma testi, görsel gösterge paneli, sensörler, ağ, izinler, günlük). Android Auto'da geliştirici modu ve etkin "Bilinmeyen kaynaklar" gerekir.
+Araç tarafı: Genel Bakış, Ekran, Donanım ve Daha Fazla (dokunma testi, görsel gösterge paneli, sensörler, ağ, izinler, günlük). Gerçek bir araç tam araç arayüzünü yalnızca Google Play üzerinden yapılan kurulumda gösterir; yan yüklenen bir APK orada medya uygulaması olarak görünür. Desktop Head Unit (DHU), geliştirici modu açıkken tam arayüzü çalıştırır.
 
 Telefon arayüzü 30'dan fazla dilde kullanılabilir. Raporlar ve araç ekranları İngilizce kalır.

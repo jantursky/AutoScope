@@ -2,6 +2,6 @@ AutoScope beží na displeji auta cez Android Auto a ukazuje, čo hlási hostite
 
 Je to vývojársky nástroj na osobné použitie. Všetko zostáva v zariadení: nemá oprávnenie na sieť ani analytiku.
 
-Strana auta: Prehľad, Displej, Hardvér a Viac (test dotyku, vizuálny panel, senzory, sieť, oprávnenia, záznam). Vyžaduje režim vývojára v Android Auto a zapnuté „Neznáme zdroje“.
+Strana auta: Prehľad, Displej, Hardvér a Viac (test dotyku, vizuálny panel, senzory, sieť, oprávnenia, záznam). V skutočnom aute sa celé rozhranie zobrazí len pri inštalácii z Google Play; ručne nainštalované APK sa tam zobrazí ako mediálna aplikácia. Desktop Head Unit (DHU) spúšťa celé rozhranie so zapnutým režimom vývojára.
 
 Rozhranie v telefóne je dostupné vo viac ako 30 jazykoch. Reporty a obrazovky v aute zostávajú v angličtine.

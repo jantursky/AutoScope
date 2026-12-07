@@ -2,6 +2,6 @@ AutoScope działa na ekranie auta przez Android Auto i pokazuje, co zgłaszają 
 
 To narzędzie dla programistów do użytku osobistego. Wszystko zostaje na urządzeniu: aplikacja nie ma uprawnienia do sieci ani analityki.
 
-Strona auta: Przegląd, Ekran, Sprzęt i Więcej (test dotyku, panel wizualny, czujniki, sieć, uprawnienia, dziennik). Wymaga trybu programisty w Android Auto i włączonych „Nieznanych źródeł”.
+Strona auta: Przegląd, Ekran, Sprzęt i Więcej (test dotyku, panel wizualny, czujniki, sieć, uprawnienia, dziennik). W prawdziwym aucie pełny interfejs pokazuje się tylko po instalacji z Google Play; APK zainstalowany ręcznie pojawia się tam jako aplikacja multimedialna. Desktop Head Unit (DHU) uruchamia pełny interfejs z włączonym trybem programisty.
 
 Interfejs telefonu jest dostępny w ponad 30 językach. Raporty i ekrany w aucie pozostają po angielsku.

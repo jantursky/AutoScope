@@ -2,6 +2,6 @@ AutoScope töötab auto ekraanil Android Auto kaudu ja näitab, mida teatavad ho
 
 See on arendajatööriist isiklikuks kasutamiseks. Kõik jääb seadmesse: võrgule juurdepääsu luba ja analüütikat pole.
 
-Auto pool: Ülevaade, Ekraan, Riistvara ja Rohkem (puutetest, visuaalne armatuurlaud, andurid, võrk, load, logi). Vajab Android Autos arendajarežiimi ja sisselülitatud valikut „Tundmatud allikad“.
+Auto pool: Ülevaade, Ekraan, Riistvara ja Rohkem (puutetest, visuaalne armatuurlaud, andurid, võrk, load, logi). Päris auto näitab auto täisliidest ainult Google Play kaudu tehtud installi korral; külglaaditud APK ilmub seal meediarakendusena. Desktop Head Unit (DHU) käitab täisliidest arendajarežiim sisse lülitatult.
 
 Telefoni kasutajaliides on saadaval rohkem kui 30 keeles. Aruanded ja auto ekraanid jäävad inglise keelde.

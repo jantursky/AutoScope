@@ -2,6 +2,6 @@ AutoScope chạy trên màn hình ô tô thông qua Android Auto và hiển th�
 
 Đây là công cụ dành cho nhà phát triển, dùng cho mục đích cá nhân. Mọi thứ nằm trên thiết bị: không có quyền mạng và không có phân tích.
 
-Phía ô tô: Tổng quan, Màn hình, Phần cứng và Thêm (kiểm tra cảm ứng, bảng điều khiển trực quan, cảm biến, mạng, quyền, nhật ký). Cần bật chế độ nhà phát triển trong Android Auto và bật "Unknown sources".
+Phía ô tô: Tổng quan, Màn hình, Phần cứng và Thêm (kiểm tra cảm ứng, bảng điều khiển trực quan, cảm biến, mạng, quyền, nhật ký). Ô tô thật chỉ hiển thị đầy đủ giao diện xe khi cài đặt từ Google Play; APK cài thủ công sẽ xuất hiện ở đó như một ứng dụng đa phương tiện. Desktop Head Unit (DHU) chạy đầy đủ giao diện khi bật chế độ nhà phát triển.
 
 Giao diện điện thoại có hơn 30 ngôn ngữ. Báo cáo và màn hình ô tô vẫn bằng tiếng Anh.

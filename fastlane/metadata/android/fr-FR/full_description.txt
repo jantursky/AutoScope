@@ -2,6 +2,6 @@ AutoScope s'exécute sur l'écran de la voiture via Android Auto et montre ce qu
 
 C'est un outil de développeur à usage personnel. Tout reste sur l'appareil : aucune autorisation réseau, aucune analyse.
 
-Côté voiture : Aperçu, Écran, Matériel et Plus (test tactile, tableau de bord visuel, capteurs, réseau, autorisations, journal). Nécessite le mode développeur dans Android Auto et « Sources inconnues » activé.
+Côté voiture : Aperçu, Écran, Matériel et Plus (test tactile, tableau de bord visuel, capteurs, réseau, autorisations, journal). Une vraie voiture n'affiche l'interface complète que pour une installation depuis Google Play ; un APK installé manuellement y apparaît comme une appli multimédia. Le Desktop Head Unit (DHU) exécute l'interface complète avec le mode développeur activé.
 
 L'interface du téléphone est disponible en plus de 30 langues. Les rapports et les écrans de la voiture restent en anglais.

@@ -2,6 +2,6 @@ AutoScope rulează pe ecranul mașinii prin Android Auto și arată ce raporteaz
 
 Este un instrument pentru dezvoltatori, pentru uz personal. Totul rămâne pe dispozitiv: nu există permisiune de rețea și nu există analiză a utilizării.
 
-În mașină: Overview, Screen, Hardware și More (test tactil, tablou de bord vizual, senzori, rețea, permisiuni, jurnal). Necesită modul pentru dezvoltatori în Android Auto și „Surse necunoscute” activat.
+În mașină: Overview, Screen, Hardware și More (test tactil, tablou de bord vizual, senzori, rețea, permisiuni, jurnal). Într-o mașină reală, interfața completă apare doar la o instalare din Google Play; un APK instalat manual apare acolo ca aplicație media. Desktop Head Unit (DHU) rulează interfața completă cu modul pentru dezvoltatori activat.
 
 Interfața de pe telefon este disponibilă în peste 30 de limbi. Rapoartele și ecranele mașinii rămân în engleză.

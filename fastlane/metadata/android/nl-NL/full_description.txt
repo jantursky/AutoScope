@@ -2,6 +2,6 @@ AutoScope draait via Android Auto op het autoscherm en laat zien wat de host, he
 
 Het is een ontwikkelaarstool voor persoonlijk gebruik. Alles blijft op het apparaat: geen netwerkautorisatie en geen analyse.
 
-Autokant: Overzicht, Scherm, Hardware en Meer (touchtest, visueel dashboard, sensoren, netwerk, autorisaties, logboek). Vereist de ontwikkelaarsmodus in Android Auto en ingeschakelde "Onbekende bronnen".
+Autokant: Overzicht, Scherm, Hardware en Meer (touchtest, visueel dashboard, sensoren, netwerk, autorisaties, logboek). In een echte auto toont alleen een installatie via Google Play de volledige auto-interface; een sideloaded APK verschijnt daar als mediaapp. De Desktop Head Unit (DHU) draait de volledige interface met de ontwikkelaarsmodus aan.
 
 De interface van de telefoon is beschikbaar in meer dan 30 talen. Rapporten en autoschermen blijven Engels.

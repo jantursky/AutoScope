@@ -2,6 +2,6 @@ AutoScope kjører på bilens skjerm via Android Auto og viser hva verten, skjerm
 
 Det er et utviklerverktøy til personlig bruk. Alt blir på enheten: det finnes ingen nettverkstillatelse og ingen analyse.
 
-Bilsiden: Oversikt, Skjerm, Maskinvare og Mer (berøringstest, visuelt instrumentbord, sensorer, nettverk, tillatelser, logg). Krever utviklermodus i Android Auto og at "Ukjente kilder" er slått på.
+Bilsiden: Oversikt, Skjerm, Maskinvare og Mer (berøringstest, visuelt instrumentbord, sensorer, nettverk, tillatelser, logg). I en ekte bil viser bare en installasjon fra Google Play hele bilgrensesnittet; en sideloadet APK vises der som en medieapp. Desktop Head Unit (DHU) kjører hele grensesnittet med utviklermodus på.
 
 Telefonens brukergrensesnitt finnes på mer enn 30 språk. Rapporter og bilens skjermer forblir på engelsk.

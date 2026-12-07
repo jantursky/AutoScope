@@ -21,7 +21,12 @@ import com.jantursky.autoscope.car.ScreenSource
 import com.jantursky.autoscope.core.Field
 import com.jantursky.autoscope.core.Group
 import com.jantursky.autoscope.core.Snapshot
+import com.jantursky.autoscope.core.ReportStore
+import java.io.File
+import java.time.Clock
+import java.time.Instant
 import java.time.ZoneId
+import java.time.ZoneOffset
 
 /**
  * A fixed fake report of a running car session, for store screenshots (`--ez demo true`). Values go
@@ -73,6 +78,26 @@ object DemoData {
             Group.PHONE to phoneFields(),
         ),
     )
+
+    /**
+     * Two saved reports with notes in a throwaway folder under [cacheDir], so Reports and Compare can be
+     * shown. The older one lacks a hardware row and has another first phone value. The real store is not touched.
+     */
+    fun seededStore(cacheDir: File): ReportStore {
+        val dir = File(cacheDir, "demo-reports").apply { deleteRecursively() }
+        fun store(at: String) = ReportStore(dir, Clock.fixed(Instant.parse(at), ZoneOffset.UTC))
+        val older = Snapshot(
+            snapshot.groups +
+                (Group.HARDWARE to snapshot.fields(Group.HARDWARE).drop(1)) +
+                (Group.PHONE to snapshot.fields(Group.PHONE).mapIndexed { i, f -> if (i == 0) f.copy(value = "Pixel 7") else f }),
+        )
+        val first = store("2026-11-12T08:15:00Z").save(older, "manual")
+        val second = store("2026-11-14T17:40:00Z").save(snapshot, "manual")
+        val latest = store("2026-11-14T17:40:00Z")
+        latest.setNote(first, "Model E, USB")
+        latest.setNote(second, "Model E, wireless")
+        return latest
+    }
 
     val telemetry = CarTelemetry(
         make = Reading.of("Demo Motors"),

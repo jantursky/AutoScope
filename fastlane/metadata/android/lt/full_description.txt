@@ -2,6 +2,6 @@ AutoScope veikia automobilio ekrane per Android Auto ir rodo, ką praneša pagri
 
 Tai kūrėjo įrankis asmeniniam naudojimui. Viskas lieka įrenginyje: nėra tinklo leidimo ir nėra analitikos.
 
-Automobilio pusė: Apžvalga, Ekranas, Aparatinė įranga ir Daugiau (lietimo bandymas, vizualinė prietaisų skydelis, jutikliai, tinklas, leidimai, žurnalas). Reikia kūrėjo režimo Android Auto ir įjungtų „Nežinomų šaltinių“.
+Automobilio pusė: Apžvalga, Ekranas, Aparatinė įranga ir Daugiau (lietimo bandymas, vizualinė prietaisų skydelis, jutikliai, tinklas, leidimai, žurnalas). Tikras automobilis rodo visą automobilio sąsają tik „Google Play“ įdiegtai programai; rankiniu būdu įdiegta APK ten rodoma kaip medijos programa. Desktop Head Unit (DHU) paleidžia visą sąsają, kai įjungtas kūrėjo režimas.
 
 Telefono sąsaja pasiekiama daugiau nei 30 kalbų. Ataskaitos ir automobilio ekranai lieka anglų kalba.

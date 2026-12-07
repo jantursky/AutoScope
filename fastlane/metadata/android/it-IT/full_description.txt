@@ -2,6 +2,6 @@ AutoScope gira sullo schermo dell'auto tramite Android Auto e mostra cosa segnal
 
 È uno strumento per sviluppatori a uso personale. Tutto resta sul dispositivo: nessun permesso di rete e nessuna analisi.
 
-Lato auto: Panoramica, Schermo, Hardware e Altro (test touch, dashboard visiva, sensori, rete, permessi, registro). Richiede la modalità sviluppatore in Android Auto e "Origini sconosciute" attivata.
+Lato auto: Panoramica, Schermo, Hardware e Altro (test touch, dashboard visiva, sensori, rete, permessi, registro). Un'auto reale mostra l'interfaccia completa solo per un'installazione da Google Play; un APK installato manualmente vi appare come app multimediale. Il Desktop Head Unit (DHU) esegue l'interfaccia completa con la modalità sviluppatore attiva.
 
 L'interfaccia del telefono è disponibile in più di 30 lingue. I report e gli schermi dell'auto restano in inglese.

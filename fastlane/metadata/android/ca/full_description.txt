@@ -2,6 +2,6 @@ AutoScope s'executa a la pantalla del cotxe mitjançant Android Auto i mostra qu
 
 És una eina per a desenvolupadors d'ús personal. Tot es queda al dispositiu: no hi ha permís de xarxa ni analítica.
 
-Banda del cotxe: Resum, Pantalla, Maquinari i Més (prova tàctil, tauler visual, sensors, xarxa, permisos, registre). Necessita el mode de desenvolupador a Android Auto i «Fonts desconegudes» activades.
+Banda del cotxe: Resum, Pantalla, Maquinari i Més (prova tàctil, tauler visual, sensors, xarxa, permisos, registre). Un cotxe real només mostra la interfície completa del cotxe amb una instal·lació de Google Play; un APK instal·lat manualment hi apareix com a aplicació multimèdia. El Desktop Head Unit (DHU) executa la interfície completa amb el mode de desenvolupador activat.
 
 La interfície del telèfon està disponible en més de 30 idiomes. Els informes i les pantalles del cotxe es mantenen en anglès.

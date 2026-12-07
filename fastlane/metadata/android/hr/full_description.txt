@@ -2,6 +2,6 @@ AutoScope radi na zaslonu automobila putem Android Auto i prikazuje što prijavl
 
 Alat je za programere, za osobnu upotrebu. Sve ostaje na uređaju: nema mrežnog dopuštenja ni analitike.
 
-Na strani automobila: Overview, Screen, Hardware i More (test dodira, vizualna nadzorna ploča, senzori, mreža, dopuštenja, zapisnik). Potreban je razvojni način u Android Auto i uključeno „Nepoznati izvori“.
+Na strani automobila: Overview, Screen, Hardware i More (test dodira, vizualna nadzorna ploča, senzori, mreža, dopuštenja, zapisnik). Pravi automobil prikazuje cijelo sučelje samo za instalaciju iz trgovine Google Play; ručno instalirani APK tamo se prikazuje kao medijska aplikacija. Desktop Head Unit (DHU) pokreće cijelo sučelje uz uključen razvojni način.
 
 Sučelje telefona dostupno je na više od 30 jezika. Izvješća i zasloni automobila ostaju na engleskom.

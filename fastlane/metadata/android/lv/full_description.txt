@@ -2,6 +2,6 @@ AutoScope darbojas automašīnas ekrānā, izmantojot Android Auto, un rāda, ko
 
 Šis ir izstrādātāja rīks personiskai lietošanai. Viss paliek ierīcē: nav tīkla atļaujas un nav analītikas.
 
-Automašīnas puse: Pārskats, Ekrāns, Aparatūra un Vairāk (pieskārienu tests, vizuālais informācijas panelis, sensori, tīkls, atļaujas, žurnāls). Vajadzīgs izstrādātāja režīms Android Auto un ieslēgti „Nezināmi avoti“.
+Automašīnas puse: Pārskats, Ekrāns, Aparatūra un Vairāk (pieskārienu tests, vizuālais informācijas panelis, sensori, tīkls, atļaujas, žurnāls). Īstā automašīnā pilnu automašīnas saskarni rāda tikai no Google Play instalēta lietotne; ārpus veikala instalēts APK tur parādās kā multivides lietotne. Desktop Head Unit (DHU) rāda pilno saskarni, ja ir ieslēgts izstrādātāja režīms.
 
 Tālruņa saskarne ir pieejama vairāk nekā 30 valodās. Pārskati un automašīnas ekrāni paliek angļu valodā.

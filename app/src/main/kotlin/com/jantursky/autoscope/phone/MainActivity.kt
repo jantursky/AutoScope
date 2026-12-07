@@ -72,8 +72,11 @@ class MainActivity : Activity() {
     private val scrollPositions = mutableMapOf<String, Int>()
     private var scope: CoroutineScope? = null
 
-    /** `--ez demo true`: shows a fixed fake report for screenshots; nothing live is read, saved or listed. */
+    /** `--es tab <key>` opens that tab first (for example `car` or `reports`). `--ez demo true`: shows a fixed fake report and two seeded saved reports for screenshots; nothing live is read and nothing real is listed. */
     private val demo by lazy { intent.getBooleanExtra("demo", false) }
+
+    /** Demo mode lists two seeded reports from the cache folder instead of the real ones. */
+    private val reportStore by lazy { if (demo) DemoData.seededStore(cacheDir) else container.reports }
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(themedContext(newBase, Settings(newBase).themeMode))
@@ -81,7 +84,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        selectedKey = savedInstanceState?.getString(STATE_TAB)
+        selectedKey = savedInstanceState?.getString(STATE_TAB) ?: intent.getStringExtra("tab")
         setContentView(buildContent())
         render()
     }
@@ -293,7 +296,7 @@ class MainActivity : Activity() {
             .setTitle(R.string.note_title)
             .setView(holder)
             .setPositiveButton(R.string.note_save) { _, _ ->
-                container.reports.setNote(report, input.text.toString())
+                reportStore.setNote(report, input.text.toString())
                 showSavedReports()
             }
             .setNegativeButton(R.string.cancel, null)
@@ -310,7 +313,7 @@ class MainActivity : Activity() {
     }
 
     private fun confirmDeleteAll() {
-        val reports = container.reports.list()
+        val reports = reportStore.list()
         confirmDelete(getString(R.string.delete_all_title, reports.size), getString(R.string.delete_all_message)) {
             deleteReports(reports)
             showSavedReports()
@@ -318,7 +321,7 @@ class MainActivity : Activity() {
     }
 
     private fun showSavedReports() {
-        val reports = if (demo) emptyList() else container.reports.list()
+        val reports = reportStore.list()
         showChanges(reports)
         reportsPage.bind(reports)
     }

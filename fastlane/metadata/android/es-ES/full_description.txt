@@ -2,6 +2,6 @@ AutoScope se ejecuta en la pantalla del coche a través de Android Auto y muestr
 
 Es una herramienta para desarrolladores de uso personal. Todo se queda en el dispositivo: sin permiso de red ni analítica.
 
-Lado del coche: Resumen, Pantalla, Hardware y Más (prueba táctil, panel visual, sensores, red, permisos, registro). Requiere el modo desarrollador en Android Auto y "Orígenes desconocidos" activado.
+Lado del coche: Resumen, Pantalla, Hardware y Más (prueba táctil, panel visual, sensores, red, permisos, registro). Un coche real muestra la interfaz completa del coche solo con una instalación de Google Play; un APK instalado manualmente aparece allí como app multimedia. El Desktop Head Unit (DHU) ejecuta la interfaz completa con el modo desarrollador activado.
 
 La interfaz del teléfono está disponible en más de 30 idiomas. Los informes y las pantallas del coche siguen en inglés.

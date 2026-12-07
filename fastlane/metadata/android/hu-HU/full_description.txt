@@ -2,6 +2,6 @@ Az AutoScope az autó kijelzőjén fut az Android Autón keresztül, és megmuta
 
 Fejlesztői eszköz személyes használatra. Minden az eszközön marad: nincs hálózati engedély és nincs analitika.
 
-Az autó oldalán: Overview, Screen, Hardware és More (érintésteszt, vizuális műszerfal, szenzorok, hálózat, engedélyek, napló). Az Android Autóban be kell kapcsolni a fejlesztői módot és az „Ismeretlen források” beállítást.
+Az autó oldalán: Overview, Screen, Hardware és More (érintésteszt, vizuális műszerfal, szenzorok, hálózat, engedélyek, napló). Egy valódi autó csak a Google Play-ről telepített változatnál mutatja a teljes autós felületet; az oldalról telepített APK ott médiaalkalmazásként jelenik meg. A Desktop Head Unit (DHU) bekapcsolt fejlesztői módnál a teljes felületet futtatja.
 
 A telefonos felület több mint 30 nyelven érhető el. A jelentések és az autó képernyői angolul maradnak.

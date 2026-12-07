@@ -2,6 +2,6 @@ O AutoScope roda na tela do carro pelo Android Auto e mostra o que o host, a tel
 
 É uma ferramenta para desenvolvedores, de uso pessoal. Tudo fica no dispositivo: o app não tem permissão de rede nem análise de uso.
 
-Lado do carro: Visão geral, Tela, Hardware e Mais (teste de toque, painel visual, sensores, rede, permissões, registro). Exige o modo desenvolvedor no Android Auto e "Fontes desconhecidas" ativadas.
+Lado do carro: Visão geral, Tela, Hardware e Mais (teste de toque, painel visual, sensores, rede, permissões, registro). Em um carro de verdade, a interface completa só aparece com a instalação pelo Google Play; um APK instalado manualmente aparece lá como app de mídia. O Desktop Head Unit (DHU) executa a interface completa com o modo desenvolvedor ativado.
 
 A interface do telefone está disponível em mais de 30 idiomas. Os relatórios e as telas do carro continuam em inglês.

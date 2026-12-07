@@ -2,6 +2,6 @@ AutoScope teče na zaslonu v avtu prek Android Auto in prikazuje, kaj sporočajo
 
 To je razvijalsko orodje za osebno rabo. Vse ostane v napravi: ni dovoljenja za omrežje in ni analitike.
 
-Stran avtomobila: Pregled, Zaslon, Strojna oprema in Več (preizkus dotika, vizualna nadzorna plošča, senzorji, omrežje, dovoljenja, dnevnik). Potrebuje razvijalski način v Android Auto in vklopljene »Neznane vire«.
+Stran avtomobila: Pregled, Zaslon, Strojna oprema in Več (preizkus dotika, vizualna nadzorna plošča, senzorji, omrežje, dovoljenja, dnevnik). V pravem avtomobilu se celoten vmesnik prikaže le pri namestitvi iz Google Play; ročno nameščen APK se tam prikaže kot predvajalnik medijev. Desktop Head Unit (DHU) zažene celoten vmesnik z vklopljenim razvijalskim načinom.
 
 Uporabniški vmesnik telefona je na voljo v več kot 30 jezikih. Poročila in zasloni v avtu ostanejo v angleščini.

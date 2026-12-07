@@ -2,6 +2,6 @@ AutoScope läuft über Android Auto auf dem Autodisplay und zeigt, was Host, Dis
 
 Es ist ein Entwicklerwerkzeug für den persönlichen Gebrauch. Alles bleibt auf dem Gerät: keine Netzwerkberechtigung, keine Analyse.
 
-Auto-Seite: Übersicht, Bildschirm, Hardware und Mehr (Touch-Test, visuelles Dashboard, Sensoren, Netzwerk, Berechtigungen, Protokoll). Benötigt den Entwicklermodus in Android Auto und aktivierte „Unbekannte Quellen“.
+Auto-Seite: Übersicht, Bildschirm, Hardware und Mehr (Touch-Test, visuelles Dashboard, Sensoren, Netzwerk, Berechtigungen, Protokoll). Ein echtes Auto zeigt die volle Auto-Oberfläche nur bei einer Installation aus Google Play; eine per Sideloading installierte APK erscheint dort als Medien-App. Die Desktop Head Unit (DHU) führt die volle Oberfläche mit aktiviertem Entwicklermodus aus.
 
 Die Handy-Oberfläche gibt es in mehr als 30 Sprachen. Berichte und Auto-Bildschirme bleiben englisch.

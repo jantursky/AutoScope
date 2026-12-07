@@ -5,9 +5,14 @@ import com.jantursky.autoscope.core.Group
 import com.jantursky.autoscope.core.Status
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 
 class DemoDataTest {
+    @get:Rule
+    val tmp = TemporaryFolder()
+
     private val snapshot = DemoData.snapshot
 
     @Test
@@ -56,5 +61,13 @@ class DemoDataTest {
         val timeline = DemoData.timeline()
         assertEquals(4, timeline.rows.size)
         assertEquals("now", timeline.rows.first().duration.en)
+    }
+
+    @Test
+    fun seededStoreHasTwoNotedReportsAndIsRepeatable() {
+        val reports = DemoData.seededStore(tmp.root).list()
+        assertEquals(listOf("Model E, wireless", "Model E, USB"), reports.map { it.note })
+        assertTrue(reports[0].id > reports[1].id)
+        assertEquals(2, DemoData.seededStore(tmp.root).list().size)
     }
 }

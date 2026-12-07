@@ -2,6 +2,6 @@ AutoScope berjalan di layar mobil lewat Android Auto dan menampilkan apa yang di
 
 Ini adalah alat pengembang untuk penggunaan pribadi. Semua data tetap di perangkat: tidak ada izin jaringan dan tidak ada analitik.
 
-Sisi mobil: Ringkasan, Layar, Perangkat keras, dan Lainnya (uji sentuh, dasbor visual, sensor, jaringan, izin, log). Memerlukan mode pengembang di Android Auto dan "Unknown sources" yang diaktifkan.
+Sisi mobil: Ringkasan, Layar, Perangkat keras, dan Lainnya (uji sentuh, dasbor visual, sensor, jaringan, izin, log). Mobil asli hanya menampilkan UI mobil penuh untuk instalasi dari Google Play; APK yang diinstal manual muncul di sana sebagai aplikasi media. Desktop Head Unit (DHU) menjalankan UI penuh dengan mode pengembang aktif.
 
 Antarmuka ponsel tersedia dalam lebih dari 30 bahasa. Laporan dan layar mobil tetap berbahasa Inggris.
