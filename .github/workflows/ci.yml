@@ -14,7 +14,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
       - name: Check actions are pinned to commit SHAs
         run: |
           bad=$(grep -hE '^\s*(-\s*)?uses:' .github/workflows/*.yml | grep -vE 'uses:\s*\S+@[0-9a-f]{40}(\s|$)' || true)
