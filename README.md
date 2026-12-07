@@ -15,19 +15,19 @@ It is a developer tool. Everything stays on the device. The app has no network p
 
 ## Status
 
-Tested in a real car: a Mazda CX-5 (2017) over USB, Android Auto 18.0.664264, Car App API level 8, with AutoScope installed from Google Play (internal testing). The four tabs, the touch tester and the Visual dashboard open and show real values; the Mazda column in [Fields](#fields) lists what the car reports. Odometer, fuel and battery come back empty and the motion sensors are "not implemented" on this car. The DHU (Desktop Head Unit) runs the same UI. Built with `./gradlew assembleDebug`, with JVM unit tests for the data layer and the phone models. See [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) and [SPIKE.md](SPIKE.md).
+Tested in a real car: a Mazda CX-5 (2017) over USB, Android Auto 18.0.664264, Car App API level 8, with AutoScope installed from Google Play (internal testing). The four tabs, the touch tester screen and the Visual dashboard open and show real values; touch events on the car screen were not tried; the Mazda column in [Fields](#fields) lists what the car reports. Odometer, fuel and battery come back empty and the motion sensors are "not implemented" on this car. The DHU (Desktop Head Unit) runs the same UI. Built with `./gradlew assembleFullDebug`, with JVM unit tests for the data layer and the phone models. See [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) and [SPIKE.md](SPIKE.md).
 
 ## Install
 
-- **Google Play:** [AutoScope on Google Play](https://play.google.com/store/apps/details?id=com.jantursky.autoscope). The public listing is not live yet; for now the app is on an internal testing track. This is the install that works in a real car.
-- **APK:** download `AutoScope-1.2.0.apk` from the [latest release](https://github.com/jantursky/AutoScope/releases/latest) and open it on the phone, or run `adb install AutoScope-1.2.0.apk`. A sideloaded build shows up in a real car as a media app only (see below) and runs the full UI on the DHU. The Play build is signed with a different key, so uninstall one before installing the other.
+- **Google Play:** not available. On 2026-12-07 Google Play removed AutoScope: its Android Auto app quality policy allows only media, messaging, navigation, point of interest, IoT, weather, video and game apps, and a diagnostics tool is none of them. The `play` build flavor (`./gradlew bundlePlayRelease`) has every Android Auto declaration removed and is kept in case that changes. It is not published, because without Android Auto the app has little to show.
+- **APK:** download the `AutoScope-<version>.apk` asset from the [latest release](https://github.com/jantursky/AutoScope/releases/latest) and open it on the phone, or run `adb install AutoScope-<version>.apk` (check it against the `.sha256` file in the release). A sideloaded build shows up in a real car as a media app only (see below) and runs the full UI on the DHU.
 - **F-Droid:** not listed yet. The first request was closed because F-Droid asks for an app that has been maintained for more than 3 months; the store metadata stays in `fastlane/` and `fdroid/` for a later request.
 
 Then follow [Setup](#setup) for developer mode.
 
 ## What is in the car
 
-A real Android Auto host refuses a Car App Library app that was not installed from Google Play, even with "Unknown sources" on. Installed from the APK, AutoScope shows up as a media app with phone side data (Overview, Network, Permissions, Log, Mark this moment). The template UI below runs on the DHU, and in a car when the app comes from Play (checked on a Mazda CX-5). Details in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
+A real Android Auto host refuses a Car App Library app that was not installed from Google Play, even with "Unknown sources" on, and Google Play no longer carries AutoScope. Installed from the APK, AutoScope shows up in a real car as a media app with phone side data (Overview, Network, Permissions, Log, Mark this moment). The template UI below runs on the DHU. It also ran in a real car (a Mazda CX-5) while the app was on Play internal testing. Details in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 
 Car UI uses `androidx.car.app` 1.7.0 templates only, category **POI**. The library allows four tabs, so the fourth one is a menu:
 
@@ -89,7 +89,7 @@ Or double click `scripts/AutoScope-DHU.command`. The script checks the tools, in
 
 1. **Developer mode in Android Auto.** Phone Settings > Apps > Android Auto > Additional settings in the app. Scroll to the version line and tap it about 10 times, then confirm.
 2. **Unknown sources.** Three dot menu > Developer settings > "Unknown sources". The app launched on the DHU with it on and off; a real car may behave differently.
-3. **Install.** `./gradlew assembleDebug`, then `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
+3. **Install.** `./gradlew assembleFullDebug`, then `adb install -r app/build/outputs/apk/full/debug/app-full-debug.apk`.
 4. **Permissions.** See below.
 5. **DHU.** `scripts/setup-dhu.sh` once, then start "Start head unit server" on the phone and run the DHU.
 
@@ -105,11 +105,15 @@ The Permissions view in the car and the Permissions tab on the phone list what i
 
 ### Real car
 
-1. Install AutoScope from Google Play (an APK install only gives the media entry point).
+1. Install the APK. In a real car it only gives the media entry point; the full UI needs the DHU.
 2. Connect the phone. Wired and wireless projection both work in principle; the Wi-Fi fields on the phone matter most for wireless. Open AutoScope from the car's app launcher.
 3. Grant the car permissions on the phone before you connect (see above). The in-car "Grant permissions" dialog said it was not available while driving on the Mazda, even when parked.
 
 If AutoScope does not show up in the launcher, check the launcher customisation in Android Auto settings.
+
+## Demo mode and screenshots
+
+`adb shell am start -n com.jantursky.autoscope/.phone.MainActivity --ez demo true` shows a fixed fake report and two seeded saved reports with notes (so Reports and Compare can be shown). Nothing live is read and the real reports are not touched. `scripts/screenshots.sh <language-tag>` sets the app language, starts demo mode and saves five phone screenshots.
 
 ## Reports
 
@@ -168,9 +172,9 @@ scripts/   dev.sh (one command), DHU setup, spike install
 
 ## Releasing
 
-CI (`.github/workflows/ci.yml`) runs build, unit tests, `lintDebug` and a line coverage floor (`jacocoTestCoverageVerification`) on every push and pull request. The floors are in `core/build.gradle.kts` and `app/build.gradle.kts`; the app floor ignores views, car screens and services that need a device.
+CI (`.github/workflows/ci.yml`) runs build, unit tests, `lintFullDebug` and a line coverage floor (`jacocoTestCoverageVerification`) on every push and pull request. The floors are in `core/build.gradle.kts` and `app/build.gradle.kts`; the app floor ignores views, car screens and services that need a device.
 
-To release: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a `## [X.Y.Z]` section to `CHANGELOG.md` and `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`, also bump `CurrentVersion`, `CurrentVersionCode` and add a build entry in `fdroid/com.jantursky.autoscope.yml` (CI fails when it is behind), commit, then push the tag `vX.Y.Z`. `.github/workflows/release.yml` checks the tag against `versionName`, checks that the store changelog exists and is at most 500 characters, runs tests, lint and the coverage gate, builds and verifies the signed APK, and creates the GitHub release with that changelog section, the APK's SHA-256 file and the signing certificate digest. It needs the repository secrets `AUTOSCOPE_KEYSTORE_B64` (`base64 -i autoscope.jks`) and `AUTOSCOPE_KEYSTORE_PASSWORD`. The Play Console upload stays manual.
+To release: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a `## [X.Y.Z]` section to `CHANGELOG.md` and `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`, also bump `CurrentVersion`, `CurrentVersionCode` and add a build entry in `fdroid/com.jantursky.autoscope.yml` (CI fails when it is behind), commit, then push the tag `vX.Y.Z`. `.github/workflows/release.yml` checks the tag against `versionName`, checks that the store changelog exists and is at most 500 characters, runs tests, lint and the coverage gate, builds and verifies the signed APK, and creates the GitHub release with that changelog section, the APK's SHA-256 file and the signing certificate digest. It needs the repository secrets `AUTOSCOPE_KEYSTORE_B64` (`base64 -i autoscope.jks`) and `AUTOSCOPE_KEYSTORE_PASSWORD`. The `play` flavor is built (`bundlePlayRelease`) but not published.
 
 <!-- PROJECTS:START -->
 ## Other Projects & Products

@@ -1,0 +1,1 @@
+Google Play removed the app, so GitHub and F-Droid are the install routes now. In a real car a sideloaded install shows the media entry only; the full car UI runs on the DHU. No other change to the app.

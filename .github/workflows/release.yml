@@ -44,7 +44,7 @@ jobs:
 
       - name: Run the CI checks
         run: |
-          ./gradlew testDebugUnitTest :core:test lintDebug
+          ./gradlew testFullDebugUnitTest :core:test lintFullDebug lintPlayDebug
           ./gradlew :core:jacocoTestCoverageVerification :app:jacocoTestCoverageVerification
 
       - name: Extract changelog section
@@ -74,11 +74,11 @@ jobs:
       - name: Build signed APK
         env:
           AUTOSCOPE_KEYSTORE_PASSWORD: ${{ secrets.AUTOSCOPE_KEYSTORE_PASSWORD }}
-        run: ./gradlew assembleRelease
+        run: ./gradlew assembleFullRelease bundlePlayRelease
 
       - name: Verify signature and name the APK
         run: |
-          apk=$(find app/build/outputs/apk/release -name '*.apk' | head -1)
+          apk=$(find app/build/outputs/apk/full/release -name '*.apk' | head -1)
           apksigner=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort | tail -1)
           "$apksigner" verify "$apk"
           cp "$apk" "AutoScope-$VERSION.apk"

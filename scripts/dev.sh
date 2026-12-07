@@ -12,7 +12,7 @@ SDK="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
 DHU="$SDK/extras/google/auto/desktop-head-unit"
 PKG=com.jantursky.autoscope
 AA=com.google.android.projection.gearhead
-APK=app/build/outputs/apk/debug/app-debug.apk
+APK=app/build/outputs/apk/full/debug/app-full-debug.apk
 ADB=adb
 
 say() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
@@ -35,7 +35,7 @@ echo "Using $ANDROID_SERIAL"
 
 if [ "${1:-}" != "--no-build" ]; then
   say "Building"
-  ./gradlew --console=plain :app:assembleDebug -q
+  ./gradlew --console=plain :app:assembleFullDebug -q
 fi
 
 say "Installing AutoScope"

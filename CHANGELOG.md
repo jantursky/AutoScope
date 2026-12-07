@@ -4,6 +4,13 @@ All notable changes to AutoScope. Format follows [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-07
+
+### Changed
+- Google Play removed AutoScope on 2026-12-07 (Android Auto app quality: disallowed category), so GitHub releases and F-Droid are now the only install routes. In a real car the full UI no longer runs; a sideloaded install is offered as a media app only. The DHU still runs the full UI.
+- The app now has two build flavors. `full` is the GitHub and F-Droid build and behaves as before. `play` has every Android Auto declaration removed and is not published.
+- CI and the release workflow build and lint both flavors; the release attaches the `full` APK.
+
 ## [1.6.0] - 2026-11-30
 
 ### Changed

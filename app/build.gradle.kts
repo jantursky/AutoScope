@@ -11,8 +11,8 @@ android {
         applicationId = "com.jantursky.autoscope"
         minSdk = 28
         targetSdk = 37
-        versionCode = 10
-        versionName = "1.6.0"
+        versionCode = 11
+        versionName = "1.6.1"
     }
 
     // Release signing comes from the environment, so a plain checkout (and F-Droid, which signs
@@ -27,6 +27,14 @@ android {
         }
     }
 
+    // `full` is the GitHub and F-Droid build with Android Auto. `play` drops every Android Auto
+    // declaration (see src/play/AndroidManifest.xml) because Google Play rejects the app's category.
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("full") { dimension = "distribution" }
+        create("play") { dimension = "distribution" }
+    }
+
     buildTypes {
         debug {
             enableUnitTestCoverage = true
@@ -37,7 +45,7 @@ android {
     }
 
     lint {
-        // Voice search is a Play requirement for media apps. This one never plays anything and is not on Play.
+        // Voice search is a Play requirement for media apps. The media entry point never plays anything, so it offers neither.
         disable += setOf("MissingIntentFilterForMediaSearch", "MissingOnPlayFromSearch")
         // Every supported language must have every string, and no extras.
         error += setOf("MissingTranslation", "ExtraTranslation")
@@ -69,7 +77,7 @@ dependencies {
 
 // Line coverage of the unit-testable code. Views, car screens, services and the Activity need a device,
 // so they are left out; see the exclude list.
-val coverageClasses = fileTree(layout.buildDirectory.dir("intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes")) {
+val coverageClasses = fileTree(layout.buildDirectory.dir("intermediates/built_in_kotlinc/fullDebug/compileFullDebugKotlin/classes")) {
     exclude(
         "**/R.class", "**/R$*.class", "**/BuildConfig.class",
         "**/phone/*View*.class", "**/phone/MainActivity*.class", "**/phone/OverflowMenu.class",
@@ -78,10 +86,10 @@ val coverageClasses = fileTree(layout.buildDirectory.dir("intermediates/built_in
         "**/media/**", "**/AutoScopeApp*.class",
     )
 }
-val coverageExec = layout.buildDirectory.file("outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec")
+val coverageExec = layout.buildDirectory.file("outputs/unit_test_code_coverage/fullDebugUnitTest/testFullDebugUnitTest.exec")
 
 tasks.register<JacocoReport>("jacocoTestReport") {
-    dependsOn("testDebugUnitTest")
+    dependsOn("testFullDebugUnitTest")
     classDirectories.setFrom(coverageClasses)
     sourceDirectories.setFrom(files("src/main/kotlin"))
     executionData.setFrom(coverageExec)
@@ -89,7 +97,7 @@ tasks.register<JacocoReport>("jacocoTestReport") {
 }
 
 tasks.register<JacocoCoverageVerification>("jacocoTestCoverageVerification") {
-    dependsOn("testDebugUnitTest")
+    dependsOn("testFullDebugUnitTest")
     classDirectories.setFrom(coverageClasses)
     sourceDirectories.setFrom(files("src/main/kotlin"))
     executionData.setFrom(coverageExec)
